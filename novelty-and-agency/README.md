@@ -244,7 +244,47 @@ Clear map: 200 runs of 3,000 attempts. Trap maps: 120 runs of 8,000 attempts (40
 
 Lehman and Stanley (2011) had already reported the main effect, that searching for novelty alone can beat searching for the goal in a misleading maze.
 
-**What it does not show:** that exploring produces new *wants*. The explorer found things nobody was looking for, but never adopted one as a goal. Its measure of difference was also given to it, not learned.
+**What it does not show:** that exploring produces new *wants*. The explorer found things nobody was looking for, but never adopted one as a goal. Its measure of difference was also given to it; the next part lets it be learned.
+
+### Taste: experience, and knowing what you don't want
+
+The proposal tested here is that taste comes from experience and from learning what one does *not* want. There are two ways to do that:
+
+- **Crossing out ideas:** "I have tried this enough; leave it."
+- **Crossing out differences:** "These ideas differed, yet led to the same thing, so that difference does not matter."
+
+**Crossing out ideas** (trap map, 120 runs each):
+
+| Player | Reached goal | Treasures of 20 |
+|---|---|---|
+| Random choice, drops an idea after 1–100 tries | 0% at every setting | 8.6–11.6 |
+| Goal-chaser, drops an idea after 1–100 tries | 0% at every setting | 2.3–11.2 |
+| Goal-chaser, drops a whole *neighbourhood* after 3–300 tries (follow-up) | 0–8%, best at 10 | 4.9–14.8 |
+
+**Crossing out differences** (trap map with four irrelevant differences). These players explore, but learn from their own finds which differences to count:
+
+| Player | Runs | Reached goal | Treasures of 20 |
+|---|---|---|---|
+| Explorer without taste (above) | 40 | 0% | 12.0 |
+| Learns to *discount* pointless differences | 80 | 6% | 14.3 |
+| Same, applied to the wrong differences | 80 | 3% | 13.0 |
+| **Learns to *ignore* them completely** (follow-up) | 120 | **78%** | **19.1** |
+| Same, applied to the wrong differences (follow-up) | 80 | 1% | 10.7 |
+| Told from the start what matters | 80 | 85% | 19.5 |
+
+Standard errors are 4 points or less. The follow-ups were designed after seeing the first results, and run once on fresh random numbers.
+
+**Three predictions were made. As first stated, none held.**
+
+1. *Avoiding dead ends lets a goal-chaser escape the trap.* It did not. Leaving one idea behind does not help when a nearly identical one is next to it. Generalising to a neighbourhood helped only slightly.
+2. *Such a player learns to ignore pointless differences.* It did learn which they were, giving them 18% of the weight of the ones that mattered, but that was not enough to act on. It worked only once it ruled them out entirely.
+3. *Giving up too quickly does worse than wandering.* Dropping ideas did worse than wandering at every setting, so speed was not the reason.
+
+**What it suggests.** Knowing what you don't want can create taste, almost as good as being told, provided it is decisive and is about *kinds of difference*, not single ideas. But it steers and does not drive: joined to curiosity it worked, and joined to a goal or to chance it did not. It also needs some good experience, because a difference can only be seen as pointless by comparing things that were worth finding.
+
+There is an echo of the primes here. The Sieve of Eratosthenes never looks for primes; they are what remains once multiples are crossed out. This is an analogy only.
+
+**Limits:** the learner was given the rule for judging differences and could recognise a find when it met one. Differences here either mattered or did not, which makes decisiveness safe. Where the irrelevant can later become relevant, ruling things out for good could be costly.
 
 ## What stands and what does not
 
@@ -266,6 +306,8 @@ Lehman and Stanley (2011) had already reported the main effect, that searching f
 | Reliable copying alone unlocks depth | Rejected |
 | Exploring beats chasing the goal when the path misleads | Supported in a toy model; already published by others |
 | Exploring beats chance | Supported, but only when it judges difference by what matters |
+| Taste can be learned by ruling out what does not matter | Supported in a toy model, in a follow-up, when done decisively |
+| Avoiding dead ends is enough by itself | Rejected |
 | Exploring creates new wants | Not tested |
 | Any of this proves ultimate free will | Not shown. "Agency" here is a capacity, compatible with determinism |
 
@@ -280,10 +322,11 @@ Lehman and Stanley (2011) had already reported the main effect, that searching f
 
 ## Next tests
 
-1. **Taste and wanting:** let the sense of what is interesting be learned, and let players adopt what they find as new goals.
-2. **Created or hidden?** Find a test that separates a world where novelty is made along the way from one where it was there all along. θ cannot do it.
-3. **Storage:** make players invent and pay for it. Does "writing" emerge?
-4. **Forgetting:** let the choice of what to forget evolve alongside storage.
+1. **Wanting:** let players adopt what they find as new goals.
+2. **Changing taste:** let what matters change over time. Does decisive taste become a trap of its own?
+3. **Created or hidden?** Find a test that separates a world where novelty is made along the way from one where it was there all along. θ cannot do it.
+4. **Storage:** make players invent and pay for it. Does "writing" emerge?
+5. **Forgetting:** let the choice of what to forget evolve alongside storage.
 
 ## Running the code
 
@@ -311,7 +354,7 @@ g++ -O2 -std=c++17 -o web code/web.cpp
 
 Conditions for `loop`: `self_made`, `no_imagination`, `scrambled`, `outside`, `frozen`, `no_selection`. The last was only run at size limit 14, because it was too slow at 24.
 
-Raw output for the novelty, necessity and exploring tests and for sections 4 and 5 is in [`results/`](results). Files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `explore_long.csv` has the seed as its first column; the code calls the explorer `different` and the wanderer `newest`. `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
+Raw output for the novelty, necessity and exploring tests and for sections 4 and 5 is in [`results/`](results). Files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `explore_long.csv` has the seed as its first column; as do `taste.csv` and `taste_followup.csv`; the code calls the explorer `different` and the wanderer `newest`. The last column of the taste files is the final weight on irrelevant differences relative to relevant ones (`inf` when all relevant ones were ignored in some run). `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
 
 ## References
 
