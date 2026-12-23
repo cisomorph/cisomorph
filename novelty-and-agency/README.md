@@ -97,6 +97,40 @@ So early accidents leave a lasting mark when copying is more than half as strong
 
 **A limit that matters for the philosophy.** One version of the triggering model, the Poisson–Dirichlet process, gives sequences whose probability does not depend on order. By de Finetti's theorem, such a process is mathematically identical to one where each history draws *independently* from its own hidden list, fixed at the start. In that case, no amount of data from the sequence can tell "the new was created along the way" from "the new was there all along, unseen". The primes are the extreme example of the second kind.
 
+### Created or discovered, needed or stumbled upon
+
+The working view here is that new ideas can be both created, through necessity, and discovered, through chance. That joins two separate questions, which can mix in all four ways:
+
+| | Led by need | Led by chance |
+|---|---|---|
+| **Discovered** (already there) | Neptune: astronomers calculated where to look | Penicillin's effect: mould landed in a dish |
+| **Created** (nowhere before) | The telephone | The Post-it's glue, which found its use later |
+
+RH is not a cause of discovery in this picture. ½ is what it looks like when accidents average out.
+
+**The test.** In `necessity.cpp`, needed and unneeded inventions share one world and are equally easy per attempt. The prediction was that necessity steadies invention (θ below ½) while unneeded inventions scatter like chance (θ = ½).
+
+| World | θ, needed | θ, unneeded | Invented twice independently |
+|---|---|---|---|
+| Needs arrive steadily, pressure builds until met | **0.00** | 0.48 | 38% of needed |
+| Needs arrive at random, pressure builds until met | **0.50** | 0.50 | 38% of needed |
+| Needs arrive at random, pressure ignored | 0.52 | 0.51 | 1% |
+| Need is only a constant extra push | 0.48 | 0.50 | 1% |
+| Each invention breeds new needs, effort grows to match | **1.00** | – | not measured |
+| A fad: everyone chases one unneeded thing | – | 0.50 | **65%** |
+
+Standard errors are 0.02 or less. "Invented twice" means a second, independent invention within the 10 ticks before news spreads.
+
+**The prediction held only for steady needs.** The fuller result is that necessity does not have a θ of its own: *needed inventions take on the rhythm of the needs*. Steady needs give steady invention, random needs give random invention, and needs bred by inventions give runaway history.
+
+What does mark necessity is the **gap** between needs and inventions. With random needs and building pressure, the count of inventions varied by about 153 between histories, but the gap varied by only about 3, and did not grow with time. When the same pressure was ignored, the gap's spread grew from 58 to 190. So necessity shows up as invention *tracking* need, and can only be seen if the needs are recorded too.
+
+**Double inventions are not evidence of need.** Cases such as Newton and Leibniz, or Bell and Gray, are often read that way. Here a pointless fad produced more doubles than real need did. Doubles show that attention was concentrated, not why.
+
+When inventions breed needs but effort is limited, needs outrun invention and the backlog grows. θ was 0.21 over 100,000 ticks and 0.42 over 1,000,000, apparently heading for ½ as invention settles at the fastest pace effort allows.
+
+These outcomes follow from whether effort responds to unmet need, which was set by hand. The needs were also supplied, not felt by the players.
+
 ## 2. What marks an agent?
 
 `players.py` compared an ant (memory only), a thermostat (fixed correction), a switcher (fixed lookup table), a dice-roller (random private goals) and a planner (imagines outcomes, then picks). The NEW world had a goal none of the others had a response for.
@@ -189,6 +223,9 @@ Once foundations are safe elsewhere, holding on to them takes up room needed for
 | Novelty has a ½ line of the same form as RH | Holds in the triggering model. Still an analogy to RH itself |
 | θ off ½ means discoveries build on each other | Rejected in both directions |
 | θ off ½ means early luck, or a hidden difference, keeps mattering | Supported in these models |
+| Necessity by itself pushes θ below ½ | Rejected. True only if the needs arrive steadily |
+| Necessity makes invention track need | Supported in a toy model, where effort responds to unmet need |
+| Independent double inventions show need | Rejected. Fads produce them too |
 | ½ separates chance from emergence through memory | Holds for the memory walks and the triggering model; established mathematics |
 | RH itself bears on emergence | Open. Shared mathematical form, no shared cause shown |
 | Agency = changing your own θ, or F > 0 | Rejected |
@@ -222,6 +259,8 @@ g++ -O2 -std=c++17 -o novelty code/novelty.cpp
 g++ -O3 -march=native -ffast-math -std=c++17 -o crossover code/crossover.cpp
 ./crossover 6 100000                 # nu, steps
 python3 code/far.py                  # long-range check of the formula
+g++ -O2 -std=c++17 -o necessity code/necessity.cpp
+./necessity pressure_random_needs 1  # world, seed
 python3 code/evolve.py 12            # number of evolutions
 g++ -O2 -std=c++17 -o loop code/loop.cpp
 ./loop test 0                        # checks assembly indices against brute force
@@ -232,7 +271,7 @@ g++ -O2 -std=c++17 -o web code/web.cpp
 
 Conditions for `loop`: `self_made`, `no_imagination`, `scrambled`, `outside`, `frozen`, `no_selection`. The last was only run at size limit 14, because it was too slow at 24.
 
-Raw output for the novelty test and for sections 4 and 5 is in [`results/`](results). Files there have no header row; the column order follows the `printf` line in each program. `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
+Raw output for the novelty and necessity tests and for sections 4 and 5 is in [`results/`](results). Files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
 
 ## References
 

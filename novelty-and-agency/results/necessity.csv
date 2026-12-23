@@ -1,0 +1,14 @@
+1000000,bred_limited_effort,needed,0.420,0.010,998328,997.7,0.001,311.7,969.5
+1000000,bred_limited_effort,unneeded,-nan,-nan,225,145.1,0.007,nan,nan
+default,bred_growing_effort,needed,0.999,0.006,126852,73200.7,nan,0.0,0.0
+default,bred_limited_effort,needed,0.214,0.011,98716,384.8,0.010,94.7,318.2
+default,bred_limited_effort,unneeded,-nan,-nan,228,150.2,0.006,nan,nan
+default,constant_push,needed,0.477,0.010,49762,215.3,0.005,2.2,2.3
+default,constant_push,unneeded,0.495,0.017,49755,218.6,0.005,nan,nan
+default,fad,unneeded,0.498,0.016,14399,70.0,0.654,nan,nan
+default,ignored_random_needs,needed,0.522,0.013,49295,171.4,0.014,58.2,190.4
+default,ignored_random_needs,unneeded,0.509,0.013,49754,222.1,0.005,nan,nan
+default,pressure_random_needs,needed,0.500,0.020,49991,153.4,0.376,2.7,2.8
+default,pressure_random_needs,unneeded,0.495,0.019,26302,348.6,0.003,nan,nan
+default,pressure_steady_needs,needed,-0.005,0.013,49990,2.2,0.378,2.3,2.2
+default,pressure_steady_needs,unneeded,0.475,0.019,26199,274.4,0.003,nan,nan
