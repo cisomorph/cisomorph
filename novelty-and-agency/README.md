@@ -14,15 +14,15 @@ The simulations below suggest one refinement: dependency only deepens novelty wh
 
 | Piece | Its role here |
 |---|---|
-| **Riemann Hypothesis (RH)** | Novelty only: a model for how large the *collective* surprise of individually unpredictable things can be |
+| **Riemann Hypothesis (RH)** | Novelty, and possibly emergence: a model for how large the *collective* surprise of individually unpredictable things can be, and a baseline that emergence may depart from |
 | **Memes** (Dawkins) | Spread: how widely something is copied |
 | **Assembly theory** (Walker, Cronin and colleagues) | Depth and spread together: steps to build × copies made |
-| **Emergence** | What happens when memory lets early accidents shape everything after |
+| **Emergence** | Here, what happens when memory lets early accidents shape everything after |
 | **Agency** | Seeing the web from inside, and changing it on purpose |
 
-RH is not used to explain emergence, dependency, agency or free will.
+RH is not used to explain dependency, agency or free will. Its link to emergence is open (see section 1).
 
-## 1. Novelty, and what RH contributes
+## 1. Novelty, emergence, and what RH contributes
 
 Primes are a natural picture of novelty. Each one is irreducible: it cannot be made by multiplying smaller numbers. They are hard to anticipate one at a time, yet closely regulated as a group.
 
@@ -44,12 +44,20 @@ Write the typical deviation after n steps as n^θ. `surprise.py` measured θ for
 
 For the memory walks, ½ is a real dividing line: below it, chance washes out the past; above it, early accidents get locked in (Schütz & Trimper 2004).
 
+**Why emergence belongs here**
+
+That dividing line is where this kind of emergence begins. Below it, the whole behaves like a crowd of independent parts. Above it, the parts are bound together by their shared history, and a lasting pattern appears that no single step contains.
+
+The error in counting primes can be written as a sum of terms of size x^ρ, and RH says every ρ that matters has real part exactly ½. The memory walks have a growth term of the same shape, n^a. Read this way, RH says the primes sit *on* the line: they show no lasting drift stronger than chance would allow. Emergence, in this sense, is what lies beyond it.
+
+This covers emergence through memory and reinforcement, such as ant trails. It does not cover every kind: the self-correcting system in section 2 is also organised, and its θ is near 0, *below* the line. So the more general suggestion is that ½ marks independence, and organisation can show up as a departure in either direction.
+
 **What this does and does not show**
 
 - It is a shared mathematical form, not a shared cause. Primes are completely determined; the walks are random.
 - A θ near ½ is common wherever independent events add up, so finding it elsewhere is not evidence of a link to RH.
 - A calculation up to 10⁸ is not evidence for RH, which concerns all x.
-- **Untested:** whether the arrival of novelty in a real or simulated system has a θ of its own, and whether it exceeds ½ when discoveries build on each other. That is the direct test of the RH–novelty idea. None of the later experiments measured it. The closest existing work appears to be on Taylor's law, which describes how fluctuations scale with size (Tria, Loreto & Servedio 2018). It should be read before running this test.
+- **Untested:** whether the arrival of novelty in a real or simulated system has a θ of its own, and whether it exceeds ½ when discoveries build on each other. That is the direct test of the RH idea, for novelty and emergence together. None of the later experiments measured it. The closest existing work appears to be on Taylor's law, which describes how fluctuations scale with size (Tria, Loreto & Servedio 2018). It should be read before running this test.
 
 ## 2. What marks an agent?
 
@@ -141,6 +149,8 @@ Once foundations are safe elsewhere, holding on to them takes up room needed for
 | Outside storage lets dependency build depth | Supported in a toy model |
 | Letting go helps once foundations are stored | Supported in a toy model |
 | RH describes novelty | Analogy, with a direct test proposed |
+| ½ separates chance from emergence through memory | Holds for the memory walks; established mathematics |
+| RH itself bears on emergence | Open. Shared mathematical form, no shared cause shown |
 | Agency = changing your own θ, or F > 0 | Rejected |
 | Reliable copying alone unlocks depth | Rejected |
 | Any of this proves ultimate free will | Not shown. "Agency" here is a capacity, compatible with determinism |
@@ -156,7 +166,7 @@ Once foundations are safe elsewhere, holding on to them takes up room needed for
 
 ## Next tests
 
-1. **RH and novelty:** measure θ for the arrival of new things, with and without discoveries building on each other.
+1. **RH, novelty and emergence:** measure θ for the arrival of new things, with and without discoveries building on each other. Does it leave ½ when they do?
 2. **Storage:** make players invent and pay for it. Does "writing" emerge?
 3. **Forgetting:** let the choice of what to forget evolve alongside storage.
 
