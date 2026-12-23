@@ -318,6 +318,37 @@ That passive learners miss silent improvements, and that a little deliberate che
 
 **Limits:** the test for a contradiction and the size of the changes were set by hand, and players retested before changing their view. Believing a contradiction at once was not tried.
 
+## 7. Wanting
+
+The view here is that a want comes from a story, memory or idea that would make life better in some way, and is not a need. A need starts from something missing; a want starts from something imagined. One addition was agreed: a want becomes *yours* when you have questioned the story behind it and still want it.
+
+In `wanting.py`, needs are met for everyone, which sets quality of life at 0. A want is a story with a promised gain, made by recombining remembered experiences, and pursuing it takes time. Players also hear stories from others. Some of those are *planted*: they promise more and do harm. Examining a want costs a little time, gives a rough taste of the real result, and drops the want if the taste is bad. Average quality of life over 400 lives:
+
+| Player | No planted stories | Half planted | All planted |
+|---|---|---|---|
+| Needs only | 0 | 0 | 0 |
+| Wants, unexamined | 42.8 | 29.4 | 8.5 |
+| **Wants, examined** | **44.5** | 42.6 | 40.4 |
+| Drops wants at random | 38.2 | 25.4 | 7.5 |
+| Own stories only, unexamined | 41.2 | 41.4 | 41.1 |
+| Own stories only, examined | 43.6 | **43.6** | **43.5** |
+
+"Planted" is the share of other people's stories. Standard errors are about 0.3 or less.
+
+**Predictions**
+
+- *Needs only stays safe but never improves.* Held, though it follows from how the world was set up.
+- *Unexamined wants do worst when many stories are false.* Did not hold. They still beat having no wants on average, because players also followed good stories of their own. They were far more dangerous, though: with every outside story planted, the lowest point of a life averaged −9.5, against −0.2 with examination.
+- *Examined wants do best overall.* Held while most stories were honest. Once half or more were planted, trusting only one's own examined stories was slightly better.
+
+**What it suggests**
+
+- Questioning is what helps, not pickiness: dropping wants at random was worse than keeping them all.
+- One's own stories need questioning too. Examining them raised quality from about 41 to 43.5.
+- **Questioning can be overdone.** The figures above use an examination of 5 ticks, against 50 to pursue a want. At 15 ticks it paid only if there were planted stories to catch (34.6 against 29.4 with half planted, but 36.5 against 42.8 with none). At 50 it did worse than not examining at all.
+
+**What it cannot show:** that any player really wants anything. "Better" was defined from outside, the players could not question that definition, and examination here means testing a result, not reflecting on whether one wants to be someone who wants it.
+
 ## What stands and what does not
 
 | Claim | Status |
@@ -342,6 +373,9 @@ That passive learners miss silent improvements, and that a little deliberate che
 | Avoiding dead ends is enough by itself | Rejected |
 | Waiting for contradictions is a good rule | Supported in a toy model, if contradictions can reach you |
 | Something must also go looking for them | Supported in a toy model, when a change is quiet |
+| Wants built from stories improve life beyond needs | Supported in a toy model, partly by construction |
+| Examining wants protects against planted stories | Supported in a toy model, when examining is cheap |
+| Examined wants are truly one's own | A proposed definition, not something tested |
 | Exploring creates new wants | Not tested |
 | Any of this proves ultimate free will | Not shown. "Agency" here is a capacity, compatible with determinism |
 
@@ -356,7 +390,7 @@ That passive learners miss silent improvements, and that a little deliberate che
 
 ## Next tests
 
-1. **Wanting:** let players adopt what they find as new goals.
+1. **Whose "better"?** Let players revise what counts as better, instead of being given it.
 2. **Trust:** let players learn whose contradictions are worth checking.
 3. **Created or hidden?** Find a test that separates a world where novelty is made along the way from one where it was there all along. θ cannot do it.
 4. **Storage:** make players invent and pay for it. Does "writing" emerge?
@@ -381,6 +415,7 @@ g++ -O3 -march=native -std=c++17 -o explore code/explore.cpp
 g++ -O2 -std=c++17 -o reconsider code/reconsider.cpp
 ./reconsider quiet 0 0 seeks:.02 1   # change, hearsay, share false, player, seed
 python3 code/evolve.py 12            # number of evolutions
+python3 code/wanting.py 1            # seed
 g++ -O2 -std=c++17 -o loop code/loop.cpp
 ./loop test 0                        # checks assembly indices against brute force
 ./loop self_made 101 14              # condition, seed, size limit
@@ -390,7 +425,7 @@ g++ -O2 -std=c++17 -o web code/web.cpp
 
 Conditions for `loop`: `self_made`, `no_imagination`, `scrambled`, `outside`, `frozen`, `no_selection`. The last was only run at size limit 14, because it was too slow at 24.
 
-Raw output for the novelty, necessity, exploring, taste and reconsidering tests and for sections 4 and 5 is in [`results/`](results). Files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `explore_long.csv` has the seed as its first column; as do `taste.csv` and `taste_followup.csv`; the code calls the explorer `different` and the wanderer `newest`. The last column of the taste files is the final weight on irrelevant differences relative to relevant ones (`inf` when all relevant ones were ignored in some run). `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
+Raw output for the novelty, necessity, exploring, taste, reconsidering and wanting tests and for sections 4 and 5 is in [`results/`](results). Except for `wanting.csv`, files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `explore_long.csv` has the seed as its first column; as do `taste.csv` and `taste_followup.csv`; the code calls the explorer `different` and the wanderer `newest`. The last column of the taste files is the final weight on irrelevant differences relative to relevant ones (`inf` when all relevant ones were ignored in some run). `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
 
 ## References
 
