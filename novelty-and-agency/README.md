@@ -1,0 +1,192 @@
+# Novelty, Dependency and Agency
+
+*Working notes, December 2026. Toy models, not established science. The central idea is by cisomorph; the simulations and drafting were done with Claude Code.*
+
+## The idea
+
+> Accidents create novelty. Copying spreads it (memes). Dependency deepens it (the apple pie). Agency begins when something inside the web can see the web, and choose what to add or forget.
+
+The apple pie is Carl Sagan's: to make one from scratch, you must first invent the universe. Every invention rests on earlier inventions.
+
+The simulations below suggest one refinement: dependency only deepens novelty when the foundations are kept **somewhere safer than any one mind**.
+
+## Where each piece fits
+
+| Piece | Its role here |
+|---|---|
+| **Riemann Hypothesis (RH)** | Novelty only: a model for how large the *collective* surprise of individually unpredictable things can be |
+| **Memes** (Dawkins) | Spread: how widely something is copied |
+| **Assembly theory** (Walker, Cronin and colleagues) | Depth and spread together: steps to build × copies made |
+| **Emergence** | What happens when memory lets early accidents shape everything after |
+| **Agency** | Seeing the web from inside, and changing it on purpose |
+
+RH is not used to explain emergence, dependency, agency or free will.
+
+## 1. Novelty, and what RH contributes
+
+Primes are a natural picture of novelty. Each one is irreducible: it cannot be made by multiplying smaller numbers. They are hard to anticipate one at a time, yet closely regulated as a group.
+
+RH is a statement about that regulation. It is equivalent to saying that the error in the standard estimate of how many primes lie below x grows no faster than about √x, up to a logarithmic factor. √ is also how fast chance fluctuations typically grow when many independent events add up.
+
+So RH suggests a question to ask about novelty in general:
+
+> Each new thing may be unpredictable. Is there still a law for how far novelty *as a whole* strays from expectation?
+
+Write the typical deviation after n steps as n^θ. `surprise.py` measured θ for random walks with different strengths of memory, and for the primes up to 10⁸:
+
+| System | θ measured | Theory |
+|---|---|---|
+| Pure chance | 0.490 | 0.50 |
+| Weak memory (0.4) | 0.516 | 0.50 |
+| Strong memory (0.6) | 0.621 | 0.60 |
+| Stronger memory (0.9) | 0.900 | 0.90 |
+| Primes, error in ψ(x) | 0.498 | 0.50 if RH is true |
+
+For the memory walks, ½ is a real dividing line: below it, chance washes out the past; above it, early accidents get locked in (Schütz & Trimper 2004).
+
+**What this does and does not show**
+
+- It is a shared mathematical form, not a shared cause. Primes are completely determined; the walks are random.
+- A θ near ½ is common wherever independent events add up, so finding it elsewhere is not evidence of a link to RH.
+- A calculation up to 10⁸ is not evidence for RH, which concerns all x.
+- **Untested:** whether the arrival of novelty in a real or simulated system has a θ of its own, and whether it exceeds ½ when discoveries build on each other. That is the direct test of the RH–novelty idea. None of the later experiments measured it. The closest existing work appears to be on Taylor's law, which describes how fluctuations scale with size (Tria, Loreto & Servedio 2018). It should be read before running this test.
+
+## 2. What marks an agent?
+
+`players.py` compared an ant (memory only), a thermostat (fixed correction), a switcher (fixed lookup table), a dice-roller (random private goals) and a planner (imagines outcomes, then picks). The NEW world had a goal none of the others had a response for.
+
+| Player | θ, HOME → FAR | F (bits) | Average miss in NEW |
+|---|---|---|---|
+| Ant | 0.9 → 0.9 | 0 | 449 |
+| Thermostat | 0 → 0 | 0 | 98 |
+| Switcher | 0 → 0.9 | 0 | 98 or 451, by default rule |
+| Dice-roller | −0.3 → −0.3 | 0.06 | 92 |
+| Planner | 0.06 → 0.9 | 0 | **40** |
+| Planner, scrambled imagination | −0.3 → −0.3 | 0.05 | 92 |
+
+F was a proposed measure of agency: how much an imagined future tells you about an action once the present situation is known.
+
+**Two proposals failed here.**
+
+- *Agency is changing your own θ.* A two-line lookup table can do that.
+- *Agency is F > 0.* The dice-roller scored and the planner did not. Good reasons make choices predictable, so F rewards arbitrariness.
+
+What did separate the planner was **coping with real novelty**.
+
+## 3. Does imagination evolve?
+
+In `evolve.py`, populations started with no imagination and a random picture of the world, and imagining cost energy. Averages over 12 evolutions:
+
+| World | Using imagination | Score on new goals | Same players, imagination off |
+|---|---|---|---|
+| Always the same | 27% | 0.53 | 0.52 |
+| 4 goals, repeating | 44% | 0.59 | 0.56 |
+| **Always new** | **92%** | **0.77** | **0.60** |
+| Always new, imagination scrambled | 20% | 0.70 | 0.70 |
+| Always the same, imagining free | 97% | 0.56 | 0.52 |
+
+Novelty made imagination pay, and made it accurate. Results varied: use ranged from 23% to 100% across the always-new histories, and from 5% to 95% across the unchanging ones.
+
+## 4. Do novelty and imagination feed each other?
+
+In `loop.cpp`, players joined strings into new strings, and needs that were met were replaced by ones made from pieces of existing inventions. "Takeoff" means more than 300 needs met in the last 300 generations. It was noticed in a first batch (3 of 12 runs, against 0 of 24 controls), then tested on fresh runs:
+
+| Self-made needs | Takeoffs |
+|---|---|
+| **With imagination** | **11 of 40** |
+| No imagination | 0 of 40 |
+| Scrambled imagination | 0 of 40 |
+
+One-sided Fisher p ≈ 2 × 10⁻⁶ against the two controls combined.
+
+The loop is real in this model but did not usually bring depth. In 8 of the 11 takeoffs, inventions averaged about 1.5–3.3 building steps, against about 5 in the runs without takeoff: a lot of spread, little depth.
+
+Walker's assembly measure, A = Σ e^(aᵢ)(nᵢ − 1)/N_T, was calculated with exact assembly indices. It did not track agency: it fell to about 7 in the largest takeoff. It was also higher with selection between players switched off (median 589 against 219). That is not a fair test of the theory, because players still kept their own best inventions, so some selection remained.
+
+## 5. Dependency, storage and forgetting
+
+**Dependency test:** B depends on A if removing A from history makes B unreachable. Coming later is not enough.
+
+In `web.cpp`, every invention is a recipe made from two earlier things, and works only while all its foundations survive. Depth is the number of distinct building steps. It earns no bonus.
+
+**A failed prediction.** Reliable copying was expected to unlock depth. Raising accuracy from 60% to 100% left depth between about 5 and 7.
+
+What did change depth (players who drop whatever pays least):
+
+| Change | Mean depth |
+|---|---|
+| Memory per person, 4 → 8 → 16 → 32 | 5.8 → 6.7 → 6.1 → 5.8 |
+| Population, 50 → 200 → 800 | 3.3 → 6.7 → 11.8 |
+| Foundations stored outside people, 0 → 50 → 80 → 90 → 100% | 6.7 → 11.8 → 43 → 84 → 196 |
+
+With nothing stored outside, doubling the time changed nothing (6.7 → 6.5). With everything stored outside, depth kept climbing (196 → 530).
+
+DNA, speech, writing and computing can all be read as storage of this kind. This is close to Maynard Smith and Szathmáry's argument that major evolutionary transitions changed how information is stored and transmitted. The population result echoes Henrich (2004), whose model is disputed.
+
+**Choosing what to forget:**
+
+| | Protects foundations | Lets go |
+|---|---|---|
+| Nothing stored outside | 6.9 | 6.7 |
+| Everything stored outside | 34.8 | **196** |
+
+Once foundations are safe elsewhere, holding on to them takes up room needed for new things.
+
+## What stands and what does not
+
+| Claim | Status |
+|---|---|
+| Novelty favours imagination | Supported in a toy model |
+| Imagination lets self-made novelty take off | Supported in a toy model, in about a quarter of runs |
+| Outside storage lets dependency build depth | Supported in a toy model |
+| Letting go helps once foundations are stored | Supported in a toy model |
+| RH describes novelty | Analogy, with a direct test proposed |
+| Agency = changing your own θ, or F > 0 | Rejected |
+| Reliable copying alone unlocks depth | Rejected |
+| Any of this proves ultimate free will | Not shown. "Agency" here is a capacity, compatible with determinism |
+
+## Limits
+
+- All of these are small models with rules chosen by hand.
+- Imagination was available as an option; evolution tuned it but did not invent it.
+- Outside storage was free, perfect and supplied, not invented by the players.
+- Forgetting followed fixed rules in the runs reported here, so nobody freely chose what to forget.
+- An early version of the loop experiment forced inventions to grow by construction. It was corrected before the results above.
+- Assembly theory itself is contested: critics argue its index amounts to a form of data compression (Zenil and colleagues, arXiv:2403.06629), and its authors disagree (arXiv:2403.12452).
+
+## Next tests
+
+1. **RH and novelty:** measure θ for the arrival of new things, with and without discoveries building on each other.
+2. **Storage:** make players invent and pay for it. Does "writing" emerge?
+3. **Forgetting:** let the choice of what to forget evolve alongside storage.
+
+## Running the code
+
+Needs Python 3 with NumPy, and a C++17 compiler. Run from this folder.
+
+```sh
+python3 code/surprise.py
+python3 code/players.py 1            # seed
+python3 code/evolve.py 12            # number of evolutions
+g++ -O2 -std=c++17 -o loop code/loop.cpp
+./loop test 0                        # checks assembly indices against brute force
+./loop self_made 101 14              # condition, seed, size limit
+g++ -O2 -std=c++17 -o web code/web.cpp
+./web fashion .95 1 1 8 0 400 200    # policy, accuracy, foundations required, seed, memory, library, generations, people
+```
+
+Conditions for `loop`: `self_made`, `no_imagination`, `scrambled`, `outside`, `frozen`, `no_selection`. The last was only run at size limit 14, because it was too slow at 24.
+
+Raw output for sections 4 and 5 is in [`results/`](results). Files there have no header row; the column order follows the `printf` line in each program. `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
+
+## References
+
+- Dawkins, R. (1976). *The Selfish Gene*. Source of the word "meme".
+- Henrich, J. (2004). Demography and cultural evolution. *American Antiquity* 69. Disputed by Vaesen and colleagues.
+- Maynard Smith, J. & Szathmáry, E. (1995). *The Major Transitions in Evolution*.
+- Schoenfeld, L. (1976). Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II. *Mathematics of Computation*. The explicit √x log x bound under RH.
+- Schütz, G. M. & Trimper, S. (2004). Elephants can always remember. *Physical Review E* 70, 045101(R).
+- Sharma, A. et al. (2023). Assembly theory explains and quantifies selection and evolution. *Nature* 622, 321–328.
+- Tria, F., Loreto, V., Servedio, V. D. P. & Strogatz, S. H. (2014). The dynamics of correlated novelties. *Scientific Reports* 4, 5890.
+- Tria, F., Loreto, V. & Servedio, V. D. P. (2018). Zipf's, Heaps' and Taylor's laws are determined by the expansion into the adjacent possible. *Entropy*.
+- Radiolab (2007). [Emergence](https://radiolab.org/podcast/91500-emergence/transcript).
