@@ -286,6 +286,38 @@ There is an echo of the primes here. The Sieve of Eratosthenes never looks for p
 
 **Limits:** the learner was given the rule for judging differences and could recognise a find when it met one. Differences here either mattered or did not, which makes decisiveness safe. Where the irrelevant can later become relevant, ruling things out for good could be costly.
 
+### Reconsidering: staying open until a contradiction
+
+Ruling things out for good is only safe if what matters never changes. The rule tested here is: *keep an open mind, and when you meet a contradiction, ask questions.*
+
+`reconsider.cpp` uses a simpler world than the maps above. There are 20 kinds of difference, two of which pay off. Everyone learns by trying, and completely rules out whatever does poorly. At a random time near the middle, the world may change in one of two ways:
+
+- **Loud:** what used to work stops working, so failure itself is the contradiction.
+- **Quiet:** the old way still works, but something already ruled out has become much better. Nothing goes wrong.
+
+"Hearsay" means now and then learning for free how some random kind turned out. Figures are finds per 100 tries in the last fifth of the run, after the change, averaged over 1,000 runs:
+
+| Player | Loud | Quiet, with hearsay | Quiet, no hearsay | Nothing changes, 20% of hearsay false |
+|---|---|---|---|---|
+| Closed: never reconsiders | 2 | 30 | 30 | **30** |
+| Restless: forgets everything every 2,000 tries | 25 | 66 | 66 | 25 |
+| **Waits for a contradiction, then retests** | **30** | **78** | 30 | 25 |
+| **Same, and spends 2% of tries checking what it ruled out** | 29 | 76 | **77** | 25 |
+
+The loud column is without hearsay; with it the results are nearly the same. The largest standard error is 0.2.
+
+**The three predictions made beforehand all held:**
+
+1. Being closed is best until the world changes, and then it is stuck.
+2. Waiting for contradictions beats reconsidering on a schedule, when contradictions can reach you.
+3. When they cannot, waiting does no better than being closed. Only the player that goes looking recovers, and looking costs little.
+
+**A caution.** When some contradictions are false, open players pay for it: with nothing changing, they fell from 30 to 25, because every false alarm had to be checked. Open-mindedness is only as good as what reaches it.
+
+That passive learners miss silent improvements, and that a little deliberate checking fixes it, is well known in research on learning in changing environments. It is not a new result.
+
+**Limits:** the test for a contradiction and the size of the changes were set by hand, and players retested before changing their view. Believing a contradiction at once was not tried.
+
 ## What stands and what does not
 
 | Claim | Status |
@@ -308,6 +340,8 @@ There is an echo of the primes here. The Sieve of Eratosthenes never looks for p
 | Exploring beats chance | Supported, but only when it judges difference by what matters |
 | Taste can be learned by ruling out what does not matter | Supported in a toy model, in a follow-up, when done decisively |
 | Avoiding dead ends is enough by itself | Rejected |
+| Waiting for contradictions is a good rule | Supported in a toy model, if contradictions can reach you |
+| Something must also go looking for them | Supported in a toy model, when a change is quiet |
 | Exploring creates new wants | Not tested |
 | Any of this proves ultimate free will | Not shown. "Agency" here is a capacity, compatible with determinism |
 
@@ -323,7 +357,7 @@ There is an echo of the primes here. The Sieve of Eratosthenes never looks for p
 ## Next tests
 
 1. **Wanting:** let players adopt what they find as new goals.
-2. **Changing taste:** let what matters change over time. Does decisive taste become a trap of its own?
+2. **Trust:** let players learn whose contradictions are worth checking.
 3. **Created or hidden?** Find a test that separates a world where novelty is made along the way from one where it was there all along. θ cannot do it.
 4. **Storage:** make players invent and pay for it. Does "writing" emerge?
 5. **Forgetting:** let the choice of what to forget evolve alongside storage.
@@ -344,6 +378,8 @@ g++ -O2 -std=c++17 -o necessity code/necessity.cpp
 ./necessity pressure_random_needs 1  # world, seed
 g++ -O3 -march=native -std=c++17 -o explore code/explore.cpp
 ./explore trap different 11 8000 40  # map, player, seed, attempts, runs
+g++ -O2 -std=c++17 -o reconsider code/reconsider.cpp
+./reconsider quiet 0 0 seeks:.02 1   # change, hearsay, share false, player, seed
 python3 code/evolve.py 12            # number of evolutions
 g++ -O2 -std=c++17 -o loop code/loop.cpp
 ./loop test 0                        # checks assembly indices against brute force
@@ -354,7 +390,7 @@ g++ -O2 -std=c++17 -o web code/web.cpp
 
 Conditions for `loop`: `self_made`, `no_imagination`, `scrambled`, `outside`, `frozen`, `no_selection`. The last was only run at size limit 14, because it was too slow at 24.
 
-Raw output for the novelty, necessity and exploring tests and for sections 4 and 5 is in [`results/`](results). Files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `explore_long.csv` has the seed as its first column; as do `taste.csv` and `taste_followup.csv`; the code calls the explorer `different` and the wanderer `newest`. The last column of the taste files is the final weight on irrelevant differences relative to relevant ones (`inf` when all relevant ones were ignored in some run). `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
+Raw output for the novelty, necessity, exploring, taste and reconsidering tests and for sections 4 and 5 is in [`results/`](results). Files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `explore_long.csv` has the seed as its first column; as do `taste.csv` and `taste_followup.csv`; the code calls the explorer `different` and the wanderer `newest`. The last column of the taste files is the final weight on irrelevant differences relative to relevant ones (`inf` when all relevant ones were ignored in some run). `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
 
 ## References
 
