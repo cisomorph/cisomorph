@@ -4,11 +4,39 @@
 
 ## The idea
 
+> Chance offers. Necessity steers. Copying remembers.
+> Curiosity explores, and experience teaches it what to ignore.
+> Contradiction keeps it honest.
+> A want is a story about a better life, and it becomes yours when you've questioned it and still want it.
+
+It grew from this earlier statement, which still describes the larger picture:
+
 > Accidents create novelty. Copying spreads it (memes). Dependency deepens it (the apple pie). Agency begins when something inside the web can see the web, and choose what to add or forget.
 
 The apple pie is Carl Sagan's: to make one from scratch, you must first invent the universe. Every invention rests on earlier inventions.
 
-The simulations below suggest one refinement: dependency only deepens novelty when the foundations are kept **somewhere safer than any one mind**.
+## Summary in plain language
+
+**The question.** New things keep appearing in the world: living forms, tools, words, ideas. Can their arrival be understood, and is there room in that picture for minds that steer themselves?
+
+**The approach.** Each part of the idea was turned into a small computer world with simple players, along with cases meant to break it. Several predictions failed. Those failures are reported beside the successes, because they changed the idea.
+
+**What the models suggest**
+
+- **Chance leaves a fingerprint.** When accidents simply average out, a system strays from expectation at about the square root of its size. The Riemann Hypothesis says something of the same form about the primes. When copying is strong, early accidents become lasting history instead. *(Section 1)*
+- **Necessity follows need.** Needed inventions take on the rhythm of the needs behind them, whether steady, random or runaway. *(Section 1)*
+- **Imagination pays when the world keeps changing.** It spread by selection in worlds full of novelty, and mostly did not in familiar ones. *(Sections 2–4)*
+- **Depth needs memory outside any one mind.** Inventions built on inventions only went deep when the foundations were kept somewhere safer than people's heads, as writing does. Then it also became useful to let go of them. *(Section 5)*
+- **Exploring wins when the obvious path is wrong**, but only with a sense of what matters. That sense can be learned from experience, by ruling out the differences that make no difference. *(Section 6)*
+- **An open mind has to go looking.** Waiting for contradictions works well until a better way appears without anything going wrong. A little deliberate searching fixes that. *(Section 6)*
+- **Wants are worth questioning, but not endlessly.** Questioning protected players from planted stories. Too much of it was worse than none. *(Section 7)*
+
+**What this does not show**
+
+- It does not prove free will. Every player followed rules, and what counted as "better" was always decided for them. A person can question what "better" means and change the answer. No player here could.
+- It does not show that the Riemann Hypothesis causes anything. The link is a shared mathematical form.
+- Several of the main effects were already known to researchers, and are credited where they appear.
+- Success in a toy model shows that an idea *can* work, not that the world works that way.
 
 ## Where each piece fits
 
@@ -18,6 +46,8 @@ The simulations below suggest one refinement: dependency only deepens novelty wh
 | **Memes** (Dawkins) | Spread: how widely something is copied |
 | **Assembly theory** (Walker, Cronin and colleagues) | Depth and spread together: steps to build × copies made |
 | **Emergence** | Here, what happens when memory lets early accidents shape everything after |
+| **Exploring and taste** | Finding what nobody was looking for, and telling which differences matter |
+| **Wanting** | Imagining a better life, as opposed to needing something that is missing |
 | **Agency** | Seeing the web from inside, and changing it on purpose |
 
 RH is not used to explain dependency, agency or free will. Its link to emergence is open (see section 1).
