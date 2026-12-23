@@ -50,7 +50,7 @@ That dividing line is where this kind of emergence begins. Below it, the whole b
 
 The error in counting primes can be written as a sum of terms of size x^ρ, and RH says every ρ that matters has real part exactly ½. The memory walks have a growth term of the same shape, n^a. Read this way, RH says the primes sit *on* the line: they show no lasting drift stronger than chance would allow. Emergence, in this sense, is what lies beyond it.
 
-This covers emergence through memory and reinforcement, such as ant trails. It does not cover every kind: the self-correcting system in section 2 is also organised, and its θ is near 0, *below* the line. So the more general suggestion is that ½ marks independence, and organisation can show up as a departure in either direction.
+This covers emergence through memory and reinforcement, such as ant trails. It does not cover every kind: the self-correcting system in section 2 is also organised, and its θ is near 0, *below* the line. So the more general suggestion is that ½ marks the point where accidents average out: above it they are amplified, below it they are corrected. It does not mark independence, as the test below shows.
 
 **What this does and does not show**
 
