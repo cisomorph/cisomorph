@@ -212,6 +212,40 @@ DNA, speech, writing and computing can all be read as storage of this kind. This
 
 Once foundations are safe elsewhere, holding on to them takes up room needed for new things.
 
+## 6. Exploring
+
+Every player so far was handed its goal. Exploring is different: it is neither closing the gap to a goal nor wandering blindly, because what was just found changes where to look next.
+
+`explore.cpp` uses a map of ideas, where each attempt makes a small random change to one known idea. This is not the recipe world of section 5, which has no way for a step to look useless. In the *trap* map, the route that looks closest to the goal is a dead end, and the way out starts by moving away. Twenty hidden "treasures" are scattered on each map, and no player is told about them. Players differ only in which known idea they build on:
+
+- **Need:** the one closest to the goal
+- **Random:** any known idea
+- **Wanderer:** one of the most recent
+- **Explorer:** the one least like everything already known. It is never told the goal.
+- **Both:** alternates need and explorer
+
+| Player | Clear map: median attempts to goal | Trap: reached goal | Trap: treasures of 20 | Trap with irrelevant differences: reached goal |
+|---|---|---|---|---|
+| Need | **195** | 0% | 2.1 | 0% |
+| Random | never | 0% | 8.5 | 0% |
+| Wanderer | 1,626 | 44% | 15.1 | **40%** |
+| **Explorer** | 957 | **87%** | **19.5** | 0% |
+| Both | 434 | 5% | 13.3 | 0% in the shorter run |
+
+Clear map: 200 runs of 3,000 attempts. Trap maps: 120 runs of 8,000 attempts (40 for the explorer with irrelevant differences), with standard errors of 5 points or less. In a first batch of 3,000 attempts, few players escaped the trap, and the explorer (11%) was not clearly better than the wanderer (17%), so the longer runs were made with fresh random numbers.
+
+**What it shows**
+
+- When the path is clear, need wins easily. When it is misleading, chasing the goal never worked.
+- The explorer beat every chance-driven player in the trap, without knowing there was a goal, and found nearly every treasure.
+- Mixing need and exploring did badly in the trap: half its effort kept going back into the dead end.
+- **Exploring depends on a sense of what matters.** When ideas could also differ in four irrelevant ways, the explorer kept finding new but pointless differences, and did worse than wandering. An explorer that ignored them would be back in the plain trap map.
+- On a trap map with 121 times the area, no player reached the goal more than 4% of the time.
+
+Lehman and Stanley (2011) had already reported the main effect, that searching for novelty alone can beat searching for the goal in a misleading maze.
+
+**What it does not show:** that exploring produces new *wants*. The explorer found things nobody was looking for, but never adopted one as a goal. Its measure of difference was also given to it, not learned.
+
 ## What stands and what does not
 
 | Claim | Status |
@@ -230,6 +264,9 @@ Once foundations are safe elsewhere, holding on to them takes up room needed for
 | RH itself bears on emergence | Open. Shared mathematical form, no shared cause shown |
 | Agency = changing your own θ, or F > 0 | Rejected |
 | Reliable copying alone unlocks depth | Rejected |
+| Exploring beats chasing the goal when the path misleads | Supported in a toy model; already published by others |
+| Exploring beats chance | Supported, but only when it judges difference by what matters |
+| Exploring creates new wants | Not tested |
 | Any of this proves ultimate free will | Not shown. "Agency" here is a capacity, compatible with determinism |
 
 ## Limits
@@ -243,9 +280,10 @@ Once foundations are safe elsewhere, holding on to them takes up room needed for
 
 ## Next tests
 
-1. **Created or hidden?** Find a test that separates a world where novelty is made along the way from one where it was there all along. θ cannot do it.
-2. **Storage:** make players invent and pay for it. Does "writing" emerge?
-3. **Forgetting:** let the choice of what to forget evolve alongside storage.
+1. **Taste and wanting:** let the sense of what is interesting be learned, and let players adopt what they find as new goals.
+2. **Created or hidden?** Find a test that separates a world where novelty is made along the way from one where it was there all along. θ cannot do it.
+3. **Storage:** make players invent and pay for it. Does "writing" emerge?
+4. **Forgetting:** let the choice of what to forget evolve alongside storage.
 
 ## Running the code
 
@@ -261,6 +299,8 @@ g++ -O3 -march=native -ffast-math -std=c++17 -o crossover code/crossover.cpp
 python3 code/far.py                  # long-range check of the formula
 g++ -O2 -std=c++17 -o necessity code/necessity.cpp
 ./necessity pressure_random_needs 1  # world, seed
+g++ -O3 -march=native -std=c++17 -o explore code/explore.cpp
+./explore trap different 11 8000 40  # map, player, seed, attempts, runs
 python3 code/evolve.py 12            # number of evolutions
 g++ -O2 -std=c++17 -o loop code/loop.cpp
 ./loop test 0                        # checks assembly indices against brute force
@@ -271,12 +311,13 @@ g++ -O2 -std=c++17 -o web code/web.cpp
 
 Conditions for `loop`: `self_made`, `no_imagination`, `scrambled`, `outside`, `frozen`, `no_selection`. The last was only run at size limit 14, because it was too slow at 24.
 
-Raw output for the novelty and necessity tests and for sections 4 and 5 is in [`results/`](results). Files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
+Raw output for the novelty, necessity and exploring tests and for sections 4 and 5 is in [`results/`](results). Files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `explore_long.csv` has the seed as its first column; the code calls the explorer `different` and the wanderer `newest`. `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
 
 ## References
 
 - Dawkins, R. (1976). *The Selfish Gene*. Source of the word "meme".
 - Henrich, J. (2004). Demography and cultural evolution. *American Antiquity* 69. Disputed by Vaesen and colleagues.
+- Lehman, J. & Stanley, K. O. (2011). Abandoning objectives: evolution through the search for novelty alone. *Evolutionary Computation* 19(2), 189–223.
 - Maynard Smith, J. & Szathmáry, E. (1995). *The Major Transitions in Evolution*.
 - Schoenfeld, L. (1976). Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II. *Mathematics of Computation*. The explicit √x log x bound under RH.
 - Schütz, G. M. & Trimper, S. (2004). Elephants can always remember. *Physical Review E* 70, 045101(R).
