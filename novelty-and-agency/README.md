@@ -57,7 +57,45 @@ This covers emergence through memory and reinforcement, such as ant trails. It d
 - It is a shared mathematical form, not a shared cause. Primes are completely determined; the walks are random.
 - A θ near ½ is common wherever independent events add up, so finding it elsewhere is not evidence of a link to RH.
 - A calculation up to 10⁸ is not evidence for RH, which concerns all x.
-- **Untested:** whether the arrival of novelty in a real or simulated system has a θ of its own, and whether it exceeds ½ when discoveries build on each other. That is the direct test of the RH idea, for novelty and emergence together. None of the later experiments measured it. The closest existing work appears to be on Taylor's law, which describes how fluctuations scale with size (Tria, Loreto & Servedio 2018). It should be read before running this test.
+
+### The test: does new novelty fluctuate like chance?
+
+Tria, Loreto and Servedio (2018) had already studied nearly this question. They compare the spread in the number of new things with its average, spread ~ mean^θ. They report ½ for several models where one discovery does not help cause another, and 1 for their "triggering" model when copying outpaces new possibilities. They also cite an exponent close to 1 for real texts. So that basic pattern is **their result, not ours**.
+
+`novelty.cpp` reproduces it and adds cases meant to break the idea:
+
+| World | Do discoveries build on each other? | θ |
+|---|---|---|
+| Constant rate | No | 0.50 |
+| Same average pace as the slow triggering world | No | 0.51 |
+| Possibilities expand, but not because of discoveries | No | 0.64, falling very slowly to ½ (exact calculation) |
+| Triggering, copying outpaces new possibilities | Yes | **1.00** |
+| Triggering, new possibilities somewhat faster | Yes | **0.72** (long-run 0.67) |
+| Triggering, new possibilities much faster | Yes | 0.51 |
+| Recipes: inventions made from earlier inventions | Yes | 0.47 |
+| Hidden differences between histories | No | **1.00** |
+
+**The simple prediction failed.** "Building on each other moves θ off ½" is wrong in both directions:
+
+- Discoveries can build on each other and still give ½ (recipes, very fast triggering).
+- Independent discoveries can give 1, if each history has its own hidden rate.
+
+**What θ does detect** is whether *early luck keeps mattering*. In the recipe world every invention rests on earlier ones, but a lucky start does not change the later pace, so chance averages out. In the slow triggering world a lucky start raises the pace for good.
+
+**The ½ line is there, though.** In the triggering world, let ρ be how strongly each draw is copied and ν how many possibilities each new thing opens, less one. For ν > ρ, linearising the urn gives
+
+> θ = max(½, ρ/ν)
+
+and for ν < ρ, θ = 1. Exact calculation (`crossover.cpp`) and long-range extrapolation (`far.py`) agree:
+
+| ν (ρ = 4) | 2 | 5 | 6 | 8 | 12 | 20 |
+|---|---|---|---|---|---|---|
+| θ at 100,000 steps | 1.00 | 0.84 | 0.73 | 0.56 | 0.50 | 0.50 |
+| Long-run formula | 1 | 0.80 | 0.67 | 0.50 | 0.50 | 0.50 |
+
+So early accidents leave a lasting mark when copying is more than half as strong as the opening of new possibilities, and are washed out when it is less. This is standard behaviour for urn models, not a new theorem. It has the same form as RH: an error made of power-law terms, and a question of whether any exponent exceeds ½.
+
+**A limit that matters for the philosophy.** One version of the triggering model, the Poisson–Dirichlet process, gives sequences whose probability does not depend on order. By de Finetti's theorem, such a process is mathematically identical to one where each history draws *independently* from its own hidden list, fixed at the start. In that case, no amount of data from the sequence can tell "the new was created along the way" from "the new was there all along, unseen". The primes are the extreme example of the second kind.
 
 ## 2. What marks an agent?
 
@@ -148,8 +186,10 @@ Once foundations are safe elsewhere, holding on to them takes up room needed for
 | Imagination lets self-made novelty take off | Supported in a toy model, in about a quarter of runs |
 | Outside storage lets dependency build depth | Supported in a toy model |
 | Letting go helps once foundations are stored | Supported in a toy model |
-| RH describes novelty | Analogy, with a direct test proposed |
-| ½ separates chance from emergence through memory | Holds for the memory walks; established mathematics |
+| Novelty has a ½ line of the same form as RH | Holds in the triggering model. Still an analogy to RH itself |
+| θ off ½ means discoveries build on each other | Rejected in both directions |
+| θ off ½ means early luck, or a hidden difference, keeps mattering | Supported in these models |
+| ½ separates chance from emergence through memory | Holds for the memory walks and the triggering model; established mathematics |
 | RH itself bears on emergence | Open. Shared mathematical form, no shared cause shown |
 | Agency = changing your own θ, or F > 0 | Rejected |
 | Reliable copying alone unlocks depth | Rejected |
@@ -166,7 +206,7 @@ Once foundations are safe elsewhere, holding on to them takes up room needed for
 
 ## Next tests
 
-1. **RH, novelty and emergence:** measure θ for the arrival of new things, with and without discoveries building on each other. Does it leave ½ when they do?
+1. **Created or hidden?** Find a test that separates a world where novelty is made along the way from one where it was there all along. θ cannot do it.
 2. **Storage:** make players invent and pay for it. Does "writing" emerge?
 3. **Forgetting:** let the choice of what to forget evolve alongside storage.
 
@@ -177,6 +217,11 @@ Needs Python 3 with NumPy, and a C++17 compiler. Run from this folder.
 ```sh
 python3 code/surprise.py
 python3 code/players.py 1            # seed
+g++ -O2 -std=c++17 -o novelty code/novelty.cpp
+./novelty triggered_slow 1           # world, seed
+g++ -O3 -march=native -ffast-math -std=c++17 -o crossover code/crossover.cpp
+./crossover 6 100000                 # nu, steps
+python3 code/far.py                  # long-range check of the formula
 python3 code/evolve.py 12            # number of evolutions
 g++ -O2 -std=c++17 -o loop code/loop.cpp
 ./loop test 0                        # checks assembly indices against brute force
@@ -187,7 +232,7 @@ g++ -O2 -std=c++17 -o web code/web.cpp
 
 Conditions for `loop`: `self_made`, `no_imagination`, `scrambled`, `outside`, `frozen`, `no_selection`. The last was only run at size limit 14, because it was too slow at 24.
 
-Raw output for sections 4 and 5 is in [`results/`](results). Files there have no header row; the column order follows the `printf` line in each program. `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
+Raw output for the novelty test and for sections 4 and 5 is in [`results/`](results). Files there have no header row; the column order follows the `printf` line in each program. `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
 
 ## References
 
@@ -198,5 +243,5 @@ Raw output for sections 4 and 5 is in [`results/`](results). Files there have no
 - Schütz, G. M. & Trimper, S. (2004). Elephants can always remember. *Physical Review E* 70, 045101(R).
 - Sharma, A. et al. (2023). Assembly theory explains and quantifies selection and evolution. *Nature* 622, 321–328.
 - Tria, F., Loreto, V., Servedio, V. D. P. & Strogatz, S. H. (2014). The dynamics of correlated novelties. *Scientific Reports* 4, 5890.
-- Tria, F., Loreto, V. & Servedio, V. D. P. (2018). Zipf's, Heaps' and Taylor's laws are determined by the expansion into the adjacent possible. *Entropy*.
+- Tria, F., Loreto, V. & Servedio, V. D. P. (2018). Zipf's, Heaps' and Taylor's laws are determined by the expansion into the adjacent possible. *Entropy* 20, 752. [doi:10.3390/e20100752](https://doi.org/10.3390/e20100752)
 - Radiolab (2007). [Emergence](https://radiolab.org/podcast/91500-emergence/transcript).

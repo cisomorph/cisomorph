@@ -1,0 +1,9 @@
+constant_rate,0.502,0.005,9998.7,95.0
+matched_pace,0.506,0.007,268.6,16.5
+expands_untriggered,0.643,0.018,622.5,22.2
+triggered_slow,1.003,0.001,267.3,160.3
+recipes,0.474,0.009,3952.3,58.1
+hidden_rates,0.998,0.000,9972.6,2887.2
+triggered_fast,0.723,0.005,28979.2,1468.8
+recipes_no_building,0.498,0.009,3978.3,56.4
+triggered_very_fast,0.507,0.005,61544.2,265.1
