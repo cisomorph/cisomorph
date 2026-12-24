@@ -12,6 +12,7 @@ Independent systems theorist — modified gravity · intelligence-field theory �
 | **RIFT** | Recursive Intelligence-Field Theory — covariant scalar-tensor modified gravity with emergent-intelligence sector; 50+ simulations | Phase A complete |
 | **SFT** | Spiral Field Theory — structural theory of intelligence, collapse, and emergence | Active |
 | **[SDO](https://cisomorph.github.io/Structural-Dependency-Ontology)** | Structural Dependency Ontology — dependency-ordered map of logical structure | Live |
+| **[Novelty, Dependency and Agency](https://github.com/cisomorph/cisomorph/blob/main/novelty-and-agency/README.md)** | Where new things come from — chance, need, copying, curiosity and wanting, tested in toy models; 15 small programs | Working notes |
 
 ---
 

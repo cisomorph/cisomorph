@@ -184,7 +184,7 @@ Standard errors are 0.02 or less. "Invented twice" means a second, independent i
 
 **The prediction held only for steady needs.** The fuller result is that necessity does not have a θ of its own: *needed inventions take on the rhythm of the needs*. Steady needs give steady invention, random needs give random invention, and needs bred by inventions give runaway history.
 
-What does mark necessity is the **gap** between needs and inventions. With random needs and building pressure, the count of inventions varied by about 153 between histories, but the gap varied by only about 3, and did not grow with time. When the same pressure was ignored, the gap's spread grew from 58 to 190. So necessity shows up as invention *tracking* need, and can only be seen if the needs are recorded too.
+What does mark necessity is the **gap** between needs and inventions. With random needs and building pressure, the count of inventions varied by about 153 between histories, but the gap varied by only about 3, and did not grow with time. When the same pressure was ignored, the gap's spread grew from 58 to 190. So necessity shows up as invention *tracking* need, and can only be seen if the needs are recorded too. Schmookler (1966) had already argued from patent records that invention follows demand.
 
 **In symbols.** Where pressure builds, with $`B`$ the backlog of unmet needs, each searcher works on a need with probability
 
@@ -282,7 +282,7 @@ Here $`a_i`$ is the fewest joining steps needed to build object $`i`$, $`n_i`$ i
 
 **Dependency test:** B depends on A if removing A from history makes B unreachable. Coming later is not enough.
 
-In `web.cpp`, every invention is a recipe made from two earlier things, and works only while all its foundations survive. Depth is the number of distinct building steps. It earns no bonus.
+In `web.cpp`, every invention is a recipe made from two earlier things, and works only while all its foundations survive. Depth is the number of distinct building steps. It earns no bonus. Arthur and Polak (2006) had already grown technologies out of earlier ones in a computer model, and found that complicated ones appeared only after simpler ones.
 
 **In symbols.** For an invention $`T`$ made from $`x`$ and $`y`$:
 
@@ -330,7 +330,7 @@ Once foundations are safe elsewhere, holding on to them takes up room needed for
 
 Averages of 150 runs, with copying 95% accurate. The gains have standard errors of 1 to 3 points. By luck alone, the protectors would die out in half the runs.
 
-With little stored outside, protecting helped the group and cost whoever did it: everyone uses the foundations, but only the protectors give up room for them. So seeing the web was not enough here, because those who acted on it were replaced by those who did not. Outside storage did not save the protectors. It made them unnecessary.
+With little stored outside, protecting helped the group and cost whoever did it: everyone uses the foundations, but only the protectors give up room for them. This is a version of the free-rider problem, which Mesoudi and colleagues (2025) have modelled for shared knowledge. So seeing the web was not enough here, because those who acted on it were replaced by those who did not. Outside storage did not save the protectors. It made them unnecessary.
 
 Two cautions. With nothing stored, the gain was 5 to 18% when copying was 80 to 99% accurate, and too small to be sure of at 60% or 100%. And dropping things at random also earned something: 6% in the first row, and about as much as protecting, or more, once half was stored (`checks.py protect`).
 
@@ -413,6 +413,8 @@ Standard errors are 4 points or less. The follow-ups were designed after seeing 
 **What it suggests.** Knowing what you don't want can create taste, almost as good as being told, provided it is decisive and is about *kinds of difference*, not single ideas. But it steers and does not drive: joined to curiosity it worked, and joined to a goal or to chance it did not. It also needs some good experience, because a difference can only be seen as pointless by comparing things that were worth finding.
 
 There is an echo of the primes here. The Sieve of Eratosthenes never looks for primes; they are what remains once multiples are crossed out. This is an analogy only.
+
+Meyerson, Lehman and Miikkulainen (2016) had already shown that a search for novelty can learn which differences to count, from experience on earlier tasks.
 
 **Limits:** the learner was given the rule for judging differences and could recognise a find when it met one. Differences here either mattered or did not, which makes decisiveness safe. Where the irrelevant can later become relevant, ruling things out for good could be costly.
 
@@ -565,7 +567,7 @@ If better is discovered, two honest searchers with the same nature end up agreei
 
 **Limits.** Splitting life into values and feelings was a choice made here, and it takes for granted that how life feels is worth listening to. A player whose feelings mislead it, as in addiction, would be led astray by the same rule. The rule for changing values was also given, so these players change their idea of better without choosing how to change it.
 
-That self-serving values are satisfied by definition is a known idea in philosophy, where it is called adaptive preference.
+That self-serving values are satisfied by definition is a known idea in philosophy, where it is called adaptive preference. Whether preferences are discovered or created is an old question too: Plott (1996) argued that people discover them through experience, and Slovic (1995) that they are often constructed in the act of choosing.
 
 ## What stands and what does not
 
@@ -580,7 +582,7 @@ That self-serving values are satisfied by definition is a known idea in philosop
 | θ off ½ means discoveries build on each other | Rejected in both directions |
 | θ off ½ means early luck, or a hidden difference, keeps mattering | Supported in these models |
 | Necessity by itself pushes θ below ½ | Rejected. True only if the needs arrive steadily |
-| Necessity makes invention track need | Supported in a toy model, where effort responds to unmet need |
+| Necessity makes invention track need | Supported in a toy model, where effort responds to unmet need; already argued by others from patent records |
 | Independent double inventions show need | Rejected. Fads produce them too |
 | ½ separates chance from emergence through memory | Holds for the memory walks and the triggering model; established mathematics |
 | RH itself bears on emergence | Open. Shared mathematical form, no shared cause shown |
@@ -654,6 +656,7 @@ Raw output for the novelty, necessity, exploring, taste, reconsidering, wanting 
 
 ## References
 
+- Arthur, W. B. & Polak, W. (2006). The evolution of technology within a simple computer model. *Complexity* 11(5), 23–31.
 - Campbell, D. T. (1960). Blind variation and selective retention in creative thought as in other knowledge processes. *Psychological Review* 67, 380–400.
 - Dawkins, R. (1976). *The Selfish Gene*. Source of the word "meme".
 - Frankfurt, H. G. (1971). Freedom of the will and the concept of a person. *Journal of Philosophy* 68, 5–20.
@@ -661,10 +664,15 @@ Raw output for the novelty, necessity, exploring, taste, reconsidering, wanting 
 - Kempes, C. P. et al. (2025). Assembly theory and its relationship with computational complexity. *npj Complexity* 2, 27. [arXiv:2406.12176](https://arxiv.org/abs/2406.12176)
 - Lehman, J. & Stanley, K. O. (2011). Abandoning objectives: evolution through the search for novelty alone. *Evolutionary Computation* 19(2), 189–223.
 - Maynard Smith, J. & Szathmáry, E. (1995). *The Major Transitions in Evolution*.
+- Mesoudi, A. et al. (2025). From information free-riding to information sharing: how have humans solved the cooperative dilemma at the heart of cumulative cultural evolution? *Philosophical Transactions of the Royal Society B* 380, 20240258.
+- Meyerson, E., Lehman, J. & Miikkulainen, R. (2016). Learning behavior characterizations for novelty search. *Proceedings of GECCO 2016*, 149–156.
 - Ogburn, W. F. & Thomas, D. (1922). Are inventions inevitable? *Political Science Quarterly* 37, 83–98.
+- Plott, C. R. (1996). Rational individual behaviour in markets and social choice processes: the discovered preference hypothesis. In *The Rational Foundations of Economic Behaviour*, 225–250.
+- Schmookler, J. (1966). *Invention and Economic Growth*. Questioned by Kleinknecht and Verspagen (1990).
 - Schoenfeld, L. (1976). Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II. *Mathematics of Computation*. The explicit √x log x bound under RH.
 - Schütz, G. M. & Trimper, S. (2004). Elephants can always remember. *Physical Review E* 70, 045101(R).
 - Sharma, A. et al. (2023). Assembly theory explains and quantifies selection and evolution. *Nature* 622, 321–328.
+- Slovic, P. (1995). The construction of preference. *American Psychologist* 50, 364–371.
 - Tria, F., Loreto, V., Servedio, V. D. P. & Strogatz, S. H. (2014). The dynamics of correlated novelties. *Scientific Reports* 4, 5890.
 - Tria, F., Loreto, V. & Servedio, V. D. P. (2018). Zipf's, Heaps' and Taylor's laws are determined by the expansion into the adjacent possible. *Entropy* 20, 752. [doi:10.3390/e20100752](https://doi.org/10.3390/e20100752)
 - Tria, F., Crimaldi, I., Aletti, G. & Servedio, V. D. P. (2020). Taylor's law in innovation processes. *Entropy* 22, 573. [doi:10.3390/e22050573](https://doi.org/10.3390/e22050573)
