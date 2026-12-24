@@ -61,7 +61,7 @@ RH is not used to explain dependency, agency or free will. Its link to emergence
 
 ## 1. Novelty, emergence, and what RH contributes
 
-Primes are a natural picture of novelty. Each one is irreducible: it cannot be made by multiplying smaller numbers. They are hard to anticipate one at a time, yet closely regulated as a group.
+Primes are a natural picture of novelty. Each one is irreducible: it cannot be made by multiplying smaller numbers. They are hard to anticipate one at a time, yet closely regulated as a group. Kauffman and Sabelli (2007) had already written that "The generation of primes epitomizes the causal creation of novelty."
 
 RH is a statement about that regulation. It is equivalent to saying that the error in the standard estimate of how many primes lie below x grows no faster than about √x, up to a logarithmic factor. √ is also how fast chance fluctuations typically grow when many independent events add up.
 
@@ -77,9 +77,9 @@ Write the typical deviation after n steps as n^θ. `surprise.py` measured θ for
 | Weak memory (0.4) | 0.516 | 0.50 |
 | Strong memory (0.6) | 0.621 | 0.60 |
 | Stronger memory (0.9) | 0.900 | 0.90 |
-| Primes, error in ψ(x) | 0.498 | 0.50 if RH is true |
+| Primes, error in ψ(x) | 0.498 | 0.50 if RH is true (see below) |
 
-For the memory walks, ½ is a real dividing line: below it, chance washes out the past; above it, early accidents get locked in (Schütz & Trimper 2004).
+For the memory walks, ½ is a real dividing line: below it, chance washes out the past; above it, early accidents get locked in (Schütz & Trimper 2004). The ½ line is older than these models. Hurst (1951) found exponents of about 0.72 in river levels and other long records, where independent years would give ½. (His method was later found to be flawed.) Mandelbrot and Wallis (1968) explained the finding by long memory, and Bhattacharya and colleagues (1983) showed that a slow hidden trend gives the same sign with no long memory at all.
 
 **In symbols.** Each step of a memory walk is +1 or −1, where $`S_n`$ is the total so far and $`a`$ is the strength of memory:
 
@@ -88,6 +88,8 @@ P(\text{next step} = +1) = \tfrac12\left(1 + a\,\frac{S_n}{n}\right), \qquad \te
 ```
 
 In words: the more the past leaned one way, the more the next step leans that way too. Below $`a = \tfrac12`$ that pull is too weak to matter in the long run. (Exactly at ½ there is an extra logarithm.)
+
+**Is RH true?** Probably. On 20 November 2026 Levent Alpöge, a mathematician at Anthropic, released a proof found while working with Claude. A computer has checked every step, and the groups behind the checking software [certified it](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) the next day. By late December the Clay Institute [had not awarded its prize](https://www.claymath.org/news/millennium-prize-problems-update-2/), and mathematicians were still working out *why* the proof works ([more in the review](literature-review.md#the-news-about-the-riemann-hypothesis)). Nothing on this page depends on it. Anthropic makes Claude, which also helped to write this page.
 
 **Why emergence belongs here**
 
@@ -196,7 +198,7 @@ P(\text{work on a need}) = \min\left(1,\ \frac{B}{20}\right), \qquad B = \text{n
 
 In words: a bigger gap draws more effort, which closes the gap. That is why inventions follow needs. Where pressure is ignored, this probability is fixed at ½.
 
-**Double inventions are not evidence of need.** Cases such as Newton and Leibniz, or Bell and Gray, are often read that way. Ogburn and Thomas (1922) listed 148 of them. Here a pointless fad produced more doubles than real need did. Doubles show that attention was concentrated, not why.
+**Double inventions are not evidence of need.** Cases such as Newton and Leibniz, or Bell and Gray, are often read that way. Ogburn and Thomas (1922) listed 148 of them. Simonton (1979) studied 579 and found that chance explains them best. Here a pointless fad produced more doubles than real need did. Doubles show that attention was concentrated, not why.
 
 When inventions breed needs but effort is limited, needs outrun invention and the backlog grows. θ was 0.21 over 100,000 ticks and 0.42 over 1,000,000, apparently heading for ½ as invention settles at the fastest pace effort allows.
 
@@ -300,6 +302,8 @@ In words: anc is everything the invention rests on, itself included. Losing one 
 
 **A failed prediction.** Reliable copying was expected to unlock depth. Raising accuracy from 60% to 100% left depth between about 5 and 7.
 
+Others disagree. Lewis and Laland (2012), also using a model, called accurate copying "the key" to culture that builds up. Experiments with people point both ways. In one, people who could only look at earlier baskets improved on them as much as people who were taught, while copying them less closely (Zwirner and Thornton 2015).
+
 What did change depth (players who drop whatever pays least):
 
 | Change | Mean depth |
@@ -310,7 +314,7 @@ What did change depth (players who drop whatever pays least):
 
 With nothing stored outside, doubling the time changed nothing (6.7 → 6.5). With everything stored outside, depth kept climbing (196 → 530).
 
-DNA, speech, writing and computing can all be read as storage of this kind. This is close to Maynard Smith and Szathmáry's argument that major evolutionary transitions changed how information is stored and transmitted. The population result echoes Henrich (2004), whose model is disputed.
+DNA, speech, writing and computing can all be read as storage of this kind. This is close to Maynard Smith and Szathmáry's argument that major evolutionary transitions changed how information is stored and transmitted. Donald (1991) saw storing knowledge outside the head as the third great step in the making of the human mind. The population result echoes Henrich (2004), whose model is disputed.
 
 **Choosing what to forget:**
 
@@ -456,7 +460,7 @@ The loud column is without hearsay; with it the results are nearly the same. The
 
 **A caution.** When some contradictions are false, open players pay for it: with nothing changing, they fell from 30 to 25, because every false alarm had to be checked. Open-mindedness is only as good as what reaches it.
 
-That passive learners miss silent improvements, and that a little deliberate checking fixes it, is well known in research on learning in changing environments. It is not a new result.
+That passive learners miss silent improvements, and that a little deliberate checking fixes it, is well known in research on learning in changing environments (Cao and colleagues 2019; Liu, Lee and Shroff 2018). It is not a new result.
 
 **Limits:** the test for a contradiction and the size of the changes were set by hand, and players retested before changing their view. Believing a contradiction at once was not tried.
 
@@ -577,7 +581,7 @@ That self-serving values are satisfied by definition is a known idea in philosop
 |---|---|
 | Novelty favours imagination | Supported in a toy model |
 | Imagination lets self-made novelty take off | Supported in a toy model, in about a quarter of runs. What takes off is mostly repetition |
-| Outside storage lets dependency build depth | Supported in a toy model |
+| Outside storage lets dependency build depth | Supported in a toy model; already argued by others |
 | Letting go helps once foundations are stored | Supported in a toy model |
 | Protecting foundations pays | For the group, in a toy model, when little is stored outside. Not for whoever does it |
 | Novelty has a ½ line of the same form as RH | Holds in the triggering model; already published by others. Still an analogy to RH itself |
@@ -589,7 +593,7 @@ That self-serving values are satisfied by definition is a known idea in philosop
 | ½ separates chance from emergence through memory | Holds for the memory walks and the triggering model; established mathematics |
 | RH itself bears on emergence | Open. Shared mathematical form, no shared cause shown |
 | Agency = changing your own θ, or F > 0 | Rejected |
-| Reliable copying alone unlocks depth | Rejected |
+| Reliable copying alone unlocks depth | Did not unlock depth here. Others disagree (section 5) |
 | Exploring beats chasing the goal when the path misleads | Supported in a toy model; already published by others |
 | Exploring beats chance | Supported, but only when it judges difference by what matters |
 | Taste can be learned by ruling out what does not matter | Supported in a toy model, in a follow-up, when done decisively |
@@ -620,7 +624,7 @@ That self-serving values are satisfied by definition is a known idea in philosop
 1. **Misleading feelings:** what if how life feels cannot be trusted, as in addiction?
 2. **Trust:** let players learn whose contradictions are worth checking.
 3. **Created or hidden?** Find a test that separates a world where novelty is made along the way from one where it was there all along. θ cannot do it.
-4. **Storage:** make players invent and pay for it. Does "writing" emerge?
+4. **Storage:** make players invent and pay for it. Does "writing" emerge? Liu (2026) has nearly tested this, with writing offered as a costly option. Mostly it did not catch on. It got a weak foothold only when the task was too hard to relearn in one life.
 5. **Forgetting:** let the choice of what to forget evolve alongside storage.
 
 ## Running the code
@@ -659,12 +663,21 @@ Raw output for the novelty, necessity, exploring, taste, reconsidering, wanting 
 ## References
 
 - Arthur, W. B. & Polak, W. (2006). The evolution of technology within a simple computer model. *Complexity* 11(5), 23–31.
+- Bhattacharya, R. N., Gupta, V. K. & Waymire, E. (1983). The Hurst effect under trends. *Journal of Applied Probability* 20(3), 649–662.
 - Campbell, D. T. (1960). Blind variation and selective retention in creative thought as in other knowledge processes. *Psychological Review* 67, 380–400.
+- Cao, Y., Wen, Z., Kveton, B. & Xie, Y. (2019). Nearly optimal adaptive procedure with change detection for piecewise-stationary bandit. *Proceedings of AISTATS 2019*. [arXiv:1802.03692](https://arxiv.org/abs/1802.03692)
 - Dawkins, R. (1976). *The Selfish Gene*. Source of the word "meme".
+- Donald, M. (1991). *Origins of the Modern Mind*.
 - Frankfurt, H. G. (1971). Freedom of the will and the concept of a person. *Journal of Philosophy* 68, 5–20.
 - Henrich, J. (2004). Demography and cultural evolution. *American Antiquity* 69. Disputed by Vaesen and colleagues.
+- Hurst, H. E. (1951). Long-term storage capacity of reservoirs. *Transactions of the American Society of Civil Engineers* 116, 770–808.
+- Kauffman, L. & Sabelli, H. (2007). Riemann's zeta function and the prime series display a biotic pattern of diversification, novelty, and complexity. *Proceedings of the International Conference on Complex Systems*. [online](https://www.semanticscholar.org/paper/Riemann-%E2%80%99-s-zeta-function-and-the-prime-series-a-of-Kauffman-Sabelli/ac4673ccbd8ac36b4c15e5541bdd5ce21e0bb0b3)
 - Kempes, C. P. et al. (2025). Assembly theory and its relationship with computational complexity. *npj Complexity* 2, 27. [arXiv:2406.12176](https://arxiv.org/abs/2406.12176)
 - Lehman, J. & Stanley, K. O. (2011). Abandoning objectives: evolution through the search for novelty alone. *Evolutionary Computation* 19(2), 189–223.
+- Lewis, H. M. & Laland, K. N. (2012). Transmission fidelity is the key to the build-up of cumulative culture. *Philosophical Transactions of the Royal Society B* 367, 2171–2180. [doi:10.1098/rstb.2012.0119](https://doi.org/10.1098/rstb.2012.0119)
+- Liu, C. (2026). Time without death: finitude, social order, and what machines lack. [arXiv:2606.13988](https://arxiv.org/abs/2606.13988)
+- Liu, F., Lee, J. & Shroff, N. (2018). A change-detection based framework for piecewise-stationary multi-armed bandit problem. *Proceedings of AAAI 2018*. [arXiv:1711.03539](https://arxiv.org/abs/1711.03539)
+- Mandelbrot, B. B. & Wallis, J. R. (1968). Noah, Joseph, and operational hydrology. *Water Resources Research* 4(5), 909–918.
 - Maynard Smith, J. & Szathmáry, E. (1995). *The Major Transitions in Evolution*.
 - Mesoudi, A. et al. (2025). From information free-riding to information sharing: how have humans solved the cooperative dilemma at the heart of cumulative cultural evolution? *Philosophical Transactions of the Royal Society B* 380, 20240258.
 - Meyerson, E., Lehman, J. & Miikkulainen, R. (2016). Learning behavior characterizations for novelty search. *Proceedings of GECCO 2016*, 149–156.
@@ -674,8 +687,10 @@ Raw output for the novelty, necessity, exploring, taste, reconsidering, wanting 
 - Schoenfeld, L. (1976). Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II. *Mathematics of Computation*. The explicit √x log x bound under RH.
 - Schütz, G. M. & Trimper, S. (2004). Elephants can always remember. *Physical Review E* 70, 045101(R).
 - Sharma, A. et al. (2023). Assembly theory explains and quantifies selection and evolution. *Nature* 622, 321–328.
+- Simonton, D. K. (1979). Multiple discovery and invention: zeitgeist, genius, or chance? *Journal of Personality and Social Psychology* 37, 1603–1616. [online](https://www.researchgate.net/publication/232501964_Multiple_discovery_and_invention_Zeitgeist_genius_or_chance)
 - Slovic, P. (1995). The construction of preference. *American Psychologist* 50, 364–371.
 - Tria, F., Loreto, V., Servedio, V. D. P. & Strogatz, S. H. (2014). The dynamics of correlated novelties. *Scientific Reports* 4, 5890.
 - Tria, F., Loreto, V. & Servedio, V. D. P. (2018). Zipf's, Heaps' and Taylor's laws are determined by the expansion into the adjacent possible. *Entropy* 20, 752. [doi:10.3390/e20100752](https://doi.org/10.3390/e20100752)
 - Tria, F., Crimaldi, I., Aletti, G. & Servedio, V. D. P. (2020). Taylor's law in innovation processes. *Entropy* 22, 573. [doi:10.3390/e22050573](https://doi.org/10.3390/e22050573)
+- Zwirner, E. & Thornton, A. (2015). Cognitive requirements of cumulative culture: teaching is useful but not essential. *Scientific Reports* 5, 16781. [doi:10.1038/srep16781](https://doi.org/10.1038/srep16781)
 - Radiolab (2007). [Emergence](https://radiolab.org/podcast/91500-emergence/transcript).

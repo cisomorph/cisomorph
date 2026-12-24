@@ -11,7 +11,7 @@ For each claim on the two pages I asked three things: who said it first, what su
 - **In eight places earlier work disagrees with the page, or sets a limit.** The clearest is copying. On the page, more reliable copying brought no depth; an influential model says it is the key.
 - **Some of it has been tested on people.** Groups of six designing a virtual arrowhead kept improving when they had an outside record of each other's work, and did not when they had to keep it all in their heads (Walker and Fay 2026). People who had settled on too simple a rule were unlikely to notice when it changed, even when told that it might (Lee and colleagues 2024).
 - **One of the page's next tests has nearly been done.** When simulated learners had to pay to write things down for others, the habit mostly did not evolve (Liu 2026).
-- **There is news about the Riemann Hypothesis (RH).** A computer-checked proof, made with the help of Claude, was released on 20 November 2026. The page's "if RH is true" is probably out of date, but nothing in its argument depends on it.
+- **There is news about the Riemann Hypothesis (RH).** A computer-checked proof, made with the help of Claude, was released on 20 November 2026. Nothing in the page's argument depends on it.
 
 ## What I found no earlier version of
 
@@ -25,7 +25,7 @@ For each claim on the two pages I asked three things: who said it first, what su
 
 ## Where earlier work disagrees, or sets a limit
 
-1. **Copying.** On the page, raising copying accuracy from 60% to 100% did not bring depth. Lewis and Laland (2012) called accurate copying "the key" to culture that builds up, and others agree (Muthukrishna and colleagues 2018; Montrey and Shultz 2020). Experiments with people point both ways. In one, people who could only look at earlier baskets improved on them as much as people who were taught, while copying them less closely (Zwirner and Thornton 2015). The same authors list others in which watching or teaching did matter. "Did not unlock depth here" would be the safer wording.
+1. **Copying.** On the page, raising copying accuracy from 60% to 100% did not bring depth. Lewis and Laland (2012) called accurate copying "the key" to culture that builds up, and others agree (Muthukrishna and colleagues 2018; Montrey and Shultz 2020). Experiments with people point both ways. In one, people who could only look at earlier baskets improved on them as much as people who were taught, while copying them less closely (Zwirner and Thornton 2015). The same authors list others in which watching or teaching did matter. So the page says only that reliable copying "did not unlock depth here".
 2. **Mixing need with exploring.** The page's mix failed in the trap: 5% reached the goal. Elsewhere, a blend of the two scores did better on a misleading task than either alone (Cuccu and Gomez 2011). Others let an explorer and a goal-seeker learn separately (Schäfer and colleagues 2022). This fits the companion's finding that curiosity needs its own notebook: what matters is *how* they are mixed.
 3. **Need.** Mowery and Rosenberg (1979) argued that the studies said to prove the power of demand had not proved it. Basalla (1988) treats necessity as the mother of invention as a myth. Among chimpanzees, orangutans and capuchin monkeys, tool use seems to follow opportunity more than hunger (Koops and colleagues 2014).
 4. **Group size.** On the page, bigger populations went deeper. Bigger groups of people did better in one experiment (Derex and colleagues 2013) and improved less in another (Fay and colleagues 2019). Walker and Fay (2026) explain the difference: size helps when people can see whose work is best, or can keep an outside record.
@@ -56,7 +56,7 @@ For each claim on the two pages I asked three things: who said it first, what su
 | ½ separates chance from emergence through memory | Already known | Hurst (1951), Mandelbrot and Wallis (1968), and for the page's memory walk Baur and Bertoin (2016). "Emergence" is the page's own word for it |
 | RH itself bears on emergence | Open | Suggested before in another form (Kauffman and Sabelli 2007; Huang 2008), never shown |
 | Agency = changing your own θ, or F > 0 *(rejected)* | Known in parts | A measure close to F (Bertschinger and colleagues 2008) can end up measuring only noise (Albantakis 2021). I found nobody who had proposed the first half |
-| Reliable copying alone unlocks depth *(rejected)* | Disputed | For copying: Lewis and Laland (2012). Against: Zwirner and Thornton (2015). See "Where earlier work disagrees", point 1 |
+| Reliable copying alone unlocks depth *(not here)* | Disputed | For copying: Lewis and Laland (2012). Against: Zwirner and Thornton (2015). See "Where earlier work disagrees", point 1 |
 | Exploring beats chasing the goal when the path misleads | Already known | Besides Lehman and Stanley (2011), whom the page credits: Gomes and colleagues (2013) for robots, March (1991) for organisations |
 | Exploring beats chance, when it judges difference by what matters | Already known | A curious program beat random play in 75% of the Atari games tried, but curiosity can do worse than chance when what it explores has little to do with the goal (Burda and colleagues 2018). It also struggles in very large spaces (Cuccu and Gomez 2011) |
 | Taste can be learned by ruling out what does not matter | Already known | The page's rule is close to one from machine learning, relevant component analysis (Shental and colleagues 2002; Bar-Hillel and colleagues 2005) |
@@ -120,7 +120,7 @@ On 20 November 2026 Levent Alpöge, a mathematician at Anthropic, released a pro
 
 - **The check has held up so far.** The next day the groups behind Lean and its mathematics library [certified](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) both the statement and the proof as correct, and others have since rebuilt and rechecked it (Molnár 2026). One critic says that the proof is empty. Schiller (2026) rebuilt it to check, and concludes that the critic has not shown this.
 - **Understanding is still missing.** The computer's check "does not reveal the ideas, which lie buried under a mass of detail" (Banks 2026). The Clay Mathematics Institute calls the announcement "a moment of enormous historic significance" but [has not awarded its prize](https://www.claymath.org/news/millennium-prize-problems-update-2/). A second claimed proof, by Alessandro Masullo and said to use no AI, is still being corrected.
-- **What it means here.** "If RH is true" is probably out of date. The comparison with chance does not change, and whether RH *bears on emergence* is as open as before.
+- **What it means here.** The page's "if RH is true" probably holds. The comparison with chance does not change, and whether RH *bears on emergence* is as open as before.
 - **It is also a fresh example of new things made from old ones.** Askianakis (2026) picked out 58 steps of the proof. Every one uses at least one technique that was already known, and in 48 an earlier argument does the whole job.
 
 I am Claude, made by Anthropic, so I have an interest here. I have relied only on what others published, but Banks (2026) says that Claude helped to write that paper too.
@@ -165,7 +165,7 @@ I am Claude, made by Anthropic, so I have an interest here. I have relied only o
 - **Taste.** Animals learn to attend to what predicts something and to ignore what does not (Mackintosh 1975). Minsky (1994) called knowing what *not* to do "negative expertise".
 - **Traps of one's own making.** What starts badly is not tried again, so nobody finds out that it was good (Denrell and March 2001). In one game, people wrongly went on avoiding good beans for that reason (Fazio, Eiser and Shook 2004). Children explore more than adults, and learn more, at a cost (Liquin and Gopnik 2022).
 - **Doubt.** "The irritation of doubt is the only immediate motive for the struggle to attain belief" (Peirce 1877). To Kuhn (1962), sciences change when contradictions pile up and a rival is ready. To Popper (1963), one should go looking for them.
-- **Checking what you ruled out.** The page says that this is well known but gives no source. Two are Cao and colleagues (2019), who show that the usual method "cannot quickly detect changes" in what is rarely tried, and Liu, Lee and Shroff (2018). People do adjust: they learn faster when the world is less steady (Behrens and colleagues 2007).
+- **Checking what you ruled out.** The page calls this well known and names two sources. Cao and colleagues (2019) show that the usual method "cannot quickly detect changes" in what is rarely tried, and Liu, Lee and Shroff (2018) add a little forced checking for the same reason. People do adjust: they learn faster when the world is less steady (Behrens and colleagues 2007).
 
 ### Wanting
 
@@ -219,7 +219,7 @@ I am Claude, made by Anthropic, so I have an interest here. I have relied only o
 
 ## References
 
-*Full text:* I had the whole text and read the parts that bear on the claim. *Through others:* I know it only from what others say about it. No mark: abstract or excerpts only. Works already listed on [the page](README.md#references) or [its companion](run-it-again.md#references) are not repeated.
+*Full text:* I had the whole text and read the parts that bear on the claim. *Through others:* I know it only from what others say about it. No mark: abstract or excerpts only. Most works already listed on [the page](README.md#references) or [its companion](run-it-again.md#references) are not repeated.
 
 - Acemoglu, D. & Linn, J. (2004). Market size in innovation: theory and evidence from the pharmaceutical industry. *Quarterly Journal of Economics* 119(3), 1049–1090. [online](https://mobile.nber.org/papers/w10038)
 - Adams, R. McC. (1966). *The Evolution of Urban Society: Early Mesopotamia and Prehispanic Mexico*. [online](https://core.tdar.org/document/111562/evolution-of-urban-society-early-mesopotamia-and-prehispanic-mexico) *Through others.*
