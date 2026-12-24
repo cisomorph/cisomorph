@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="477" viewBox="0 0 680 477" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="t">What comes back when history runs again, by depth</title>
+<desc id="d">Share of the things made in one history that a second history makes again. depth 1: 67% whoever is there, 24% more when it is you, 8% not at all; depth 2: 44% whoever is there, 38% more when it is you, 18% not at all; depth 3: 28% whoever is there, 45% more when it is you, 26% not at all; depth 4: 15% whoever is there, 49% more when it is you, 36% not at all; depth 5: 7% whoever is there, 47% more when it is you, 46% not at all; depth 6–7: 3% whoever is there, 35% more when it is you, 62% not at all; depth 8–10: 1% whoever is there, 18% more when it is you, 82% not at all; depth 11–15: 0% whoever is there, 3% more when it is you, 97% not at all; depth 16+: 0% whoever is there, 0% more when it is you, 100% not at all.</desc>
+<rect width="680" height="477" rx="8" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" fill="#191919" text-anchor="start" font-weight="600">Run history again: what comes back?</text>
+<text x="20" y="56" font-size="14" fill="#666666" text-anchor="start">Share of the things made in one history that a second history makes too</text>
+<text x="20" y="87" font-size="14" fill="#666666" text-anchor="start">Comes back:</text>
+<rect x="112" y="76" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="130" y="87" font-size="14" fill="#191919" text-anchor="start">whoever is there</text>
+<rect x="264" y="76" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="282" y="87" font-size="14" fill="#191919" text-anchor="start">because it is you</text>
+<rect x="420" y="76" width="12" height="12" rx="3" fill="#e4e4e4"/>
+<text x="438" y="87" font-size="14" fill="#191919" text-anchor="start">not at all</text>
+<text x="80" y="124" font-size="13" fill="#666666" text-anchor="end">Depth</text>
+<text x="660" y="124" font-size="13" fill="#666666" text-anchor="end">you add</text>
+<line x1="92.0" x2="92.0" y1="132" y2="409" stroke="#c2c2c2" stroke-width="1"/>
+<text x="92.0" y="428" font-size="13" fill="#666666" text-anchor="middle" style="font-variant-numeric:tabular-nums">0%</text>
+<line x1="209.0" x2="209.0" y1="132" y2="409" stroke="#e7e7e7" stroke-width="1"/>
+<text x="209.0" y="428" font-size="13" fill="#666666" text-anchor="middle" style="font-variant-numeric:tabular-nums">25%</text>
+<line x1="326.0" x2="326.0" y1="132" y2="409" stroke="#e7e7e7" stroke-width="1"/>
+<text x="326.0" y="428" font-size="13" fill="#666666" text-anchor="middle" style="font-variant-numeric:tabular-nums">50%</text>
+<line x1="443.0" x2="443.0" y1="132" y2="409" stroke="#e7e7e7" stroke-width="1"/>
+<text x="443.0" y="428" font-size="13" fill="#666666" text-anchor="middle" style="font-variant-numeric:tabular-nums">75%</text>
+<line x1="560.0" x2="560.0" y1="132" y2="409" stroke="#e7e7e7" stroke-width="1"/>
+<text x="560.0" y="428" font-size="13" fill="#666666" text-anchor="middle" style="font-variant-numeric:tabular-nums">100%</text>
+<text x="80" y="152" font-size="14" fill="#191919" text-anchor="end">1</text>
+<text x="660" y="152" font-size="14" fill="#191919" text-anchor="end" style="font-variant-numeric:tabular-nums">24%</text>
+<path d="M522.2 138H556a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H522.2z" fill="#e4e4e4"/>
+<rect x="92" y="138" width="315.4" height="18" fill="#257de0"/>
+<rect x="409.4" y="138" width="110.8" height="18" fill="#f47230"/>
+<text x="80" y="183" font-size="14" fill="#191919" text-anchor="end">2</text>
+<text x="660" y="183" font-size="14" fill="#191919" text-anchor="end" style="font-variant-numeric:tabular-nums">38%</text>
+<path d="M479.2 169H556a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H479.2z" fill="#e4e4e4"/>
+<rect x="92" y="169" width="207.8" height="18" fill="#257de0"/>
+<rect x="301.8" y="169" width="175.4" height="18" fill="#f47230"/>
+<text x="80" y="214" font-size="14" fill="#191919" text-anchor="end">3</text>
+<text x="660" y="214" font-size="14" fill="#191919" text-anchor="end" style="font-variant-numeric:tabular-nums">45%</text>
+<path d="M439.4 200H556a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H439.4z" fill="#e4e4e4"/>
+<rect x="92" y="200" width="133.4" height="18" fill="#257de0"/>
+<rect x="227.4" y="200" width="210.0" height="18" fill="#f47230"/>
+<text x="80" y="245" font-size="14" fill="#191919" text-anchor="end">4</text>
+<text x="660" y="245" font-size="14" fill="#191919" text-anchor="end" style="font-variant-numeric:tabular-nums">49%</text>
+<path d="M391.6 231H556a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H391.6z" fill="#e4e4e4"/>
+<rect x="92" y="231" width="68.3" height="18" fill="#257de0"/>
+<rect x="162.3" y="231" width="227.3" height="18" fill="#f47230"/>
+<text x="80" y="276" font-size="14" fill="#191919" text-anchor="end">5</text>
+<text x="660" y="276" font-size="14" fill="#191919" text-anchor="end" style="font-variant-numeric:tabular-nums">47%</text>
+<path d="M346.7 262H556a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H346.7z" fill="#e4e4e4"/>
+<rect x="92" y="262" width="32.8" height="18" fill="#257de0"/>
+<rect x="126.8" y="262" width="218.0" height="18" fill="#f47230"/>
+<text x="80" y="307" font-size="14" fill="#191919" text-anchor="end">6–7</text>
+<text x="660" y="307" font-size="14" fill="#191919" text-anchor="end" style="font-variant-numeric:tabular-nums">35%</text>
+<path d="M272.3 293H556a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H272.3z" fill="#e4e4e4"/>
+<rect x="92" y="293" width="15.0" height="18" fill="#257de0"/>
+<rect x="109.0" y="293" width="161.3" height="18" fill="#f47230"/>
+<text x="80" y="338" font-size="14" fill="#191919" text-anchor="end">8–10</text>
+<text x="660" y="338" font-size="14" fill="#191919" text-anchor="end" style="font-variant-numeric:tabular-nums">18%</text>
+<path d="M180.6 324H556a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H180.6z" fill="#e4e4e4"/>
+<rect x="92" y="324" width="2.8" height="18" fill="#257de0"/>
+<rect x="96.8" y="324" width="81.8" height="18" fill="#f47230"/>
+<text x="80" y="369" font-size="14" fill="#191919" text-anchor="end">11–15</text>
+<text x="660" y="369" font-size="14" fill="#191919" text-anchor="end" style="font-variant-numeric:tabular-nums">3%</text>
+<path d="M109.4 355H556a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H109.4z" fill="#e4e4e4"/>
+<rect x="92.0" y="355" width="15.4" height="18" fill="#f47230"/>
+<text x="80" y="400" font-size="14" fill="#191919" text-anchor="end">16+</text>
+<text x="660" y="400" font-size="14" fill="#191919" text-anchor="end" style="font-variant-numeric:tabular-nums">0%</text>
+<path d="M92.0 386H556a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H92.0z" fill="#e4e4e4"/>
+<text x="20" y="457" font-size="13" fill="#666666" text-anchor="start">Depth = number of different building steps. 500 pairs of histories.</text>
+</svg>
