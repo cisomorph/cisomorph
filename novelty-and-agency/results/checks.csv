@@ -1,0 +1,169 @@
+check,condition,runs,measure,value,se
+removal,ant; HOME,20000,closer to the goal than pure chance,-520.403,1.376
+removal,ant; FAR,20000,closer to the goal than pure chance,520.801,1.380
+removal,ant; NEW,20000,closer to the goal than pure chance,-374.104,1.325
+removal,thermostat; HOME,20000,closer to the goal than pure chance,22.724,0.136
+removal,thermostat; FAR,20000,closer to the goal than pure chance,-22.802,0.136
+removal,thermostat; NEW,20000,closer to the goal than pure chance,-22.979,0.135
+removal,switcher (NEW->steer); HOME,20000,closer to the goal than pure chance,22.715,0.136
+removal,switcher (NEW->steer); FAR,20000,closer to the goal than pure chance,521.764,1.383
+removal,switcher (NEW->steer); NEW,20000,closer to the goal than pure chance,-22.977,0.135
+removal,switcher (NEW->follow); HOME,20000,closer to the goal than pure chance,22.722,0.136
+removal,switcher (NEW->follow); FAR,20000,closer to the goal than pure chance,520.854,1.384
+removal,switcher (NEW->follow); NEW,20000,closer to the goal than pure chance,-373.371,1.319
+removal,dice; HOME,20000,closer to the goal than pure chance,16.993,0.160
+removal,dice; FAR,20000,closer to the goal than pure chance,-16.992,0.161
+removal,dice; NEW,20000,closer to the goal than pure chance,-17.538,0.151
+removal,planner; HOME,20000,closer to the goal than pure chance,22.471,0.137
+removal,planner; FAR,20000,closer to the goal than pure chance,521.695,1.376
+removal,planner; NEW,20000,closer to the goal than pure chance,34.216,0.258
+removal,planner; scrambled; HOME,20000,closer to the goal than pure chance,16.982,0.160
+removal,planner; scrambled; FAR,20000,closer to the goal than pure chance,-17.124,0.158
+removal,planner; scrambled; NEW,20000,closer to the goal than pure chance,-17.489,0.151
+takeoff,imagination; needs cut from pieces,200,runs that take off,54,
+takeoff,imagination; needs cut from pieces,200,needs met late (median),103.500,
+takeoff,imagination; needs cut from pieces,200,new needs met late (median),26.000,
+takeoff,imagination; needs cut from pieces,200,exploring rate at the end,0.087,0.003
+takeoff,imagination; needs cut from pieces,200,length of needs at the end,6.334,0.123
+takeoff,imagination; needs cut from pieces,200,length of needs at their shortest (median),5.105,
+takeoff,imagination; needs cut from pieces; takeoffs only,54,new needs met late (median),56.000,
+takeoff,imagination; needs cut from pieces; takeoffs only,54,share of needs met late that are new,0.036,
+takeoff,imagination; needs cut from pieces; takeoffs only,54,length of needs at their shortest (median),3.275,
+takeoff,no imagination; needs cut from pieces,200,runs that take off,0,
+takeoff,no imagination; needs cut from pieces,200,needs met late (median),64.000,
+takeoff,no imagination; needs cut from pieces,200,new needs met late (median),15.000,
+takeoff,no imagination; needs cut from pieces,200,exploring rate at the end,0.081,0.002
+takeoff,no imagination; needs cut from pieces,200,length of needs at the end,6.810,0.076
+takeoff,no imagination; needs cut from pieces,200,length of needs at their shortest (median),5.245,
+takeoff,scrambled; needs cut from pieces,200,runs that take off,0,
+takeoff,scrambled; needs cut from pieces,200,needs met late (median),63.000,
+takeoff,scrambled; needs cut from pieces,200,new needs met late (median),15.000,
+takeoff,scrambled; needs cut from pieces,200,exploring rate at the end,0.079,0.002
+takeoff,scrambled; needs cut from pieces,200,length of needs at the end,6.746,0.069
+takeoff,scrambled; needs cut from pieces,200,length of needs at their shortest (median),5.190,
+takeoff,imagination; needs of steady length,200,runs that take off,0,
+takeoff,imagination; needs of steady length,200,needs met late (median),22.500,
+takeoff,imagination; needs of steady length,200,new needs met late (median),15.000,
+takeoff,imagination; needs of steady length,200,exploring rate at the end,0.073,0.002
+takeoff,imagination; needs of steady length,200,length of needs at the end,6.541,0.020
+takeoff,imagination; needs of steady length,200,length of needs at their shortest (median),6.230,
+takeoff,no imagination; needs of steady length,200,runs that take off,0,
+takeoff,no imagination; needs of steady length,200,needs met late (median),21.000,
+takeoff,no imagination; needs of steady length,200,new needs met late (median),14.000,
+takeoff,no imagination; needs of steady length,200,exploring rate at the end,0.075,0.002
+takeoff,no imagination; needs of steady length,200,length of needs at the end,6.565,0.022
+takeoff,no imagination; needs of steady length,200,length of needs at their shortest (median),6.210,
+takeoff,no imagination; needs of 2-4 letters,200,runs that take off,80,
+takeoff,no imagination; needs of 2-4 letters,200,needs met late (median),261.000,
+takeoff,no imagination; needs of 2-4 letters,200,new needs met late (median),0.000,
+takeoff,no imagination; needs of 2-4 letters,200,exploring rate at the end,0.078,0.002
+takeoff,no imagination; needs of 2-4 letters,200,length of needs at the end,3.463,0.007
+takeoff,no imagination; needs of 2-4 letters,200,length of needs at their shortest (median),3.290,
+takeoff,no imagination; needs of 2-4 letters; takeoffs only,80,new needs met late (median),0.000,
+takeoff,no imagination; needs of 2-4 letters; takeoffs only,80,share of needs met late that are new,0.000,
+takeoff,no imagination; needs of 2-4 letters; takeoffs only,80,length of needs at their shortest (median),3.270,
+takeoff,imagination; needs cut from pieces; no competition,40,runs that take off,36,
+takeoff,imagination; needs cut from pieces; no competition,40,needs met late (median),421.500,
+takeoff,imagination; needs cut from pieces; no competition,40,new needs met late (median),142.000,
+takeoff,imagination; needs cut from pieces; no competition,40,exploring rate at the end,0.521,0.019
+takeoff,imagination; needs cut from pieces; no competition,40,length of needs at the end,9.520,0.096
+takeoff,imagination; needs cut from pieces; no competition,40,length of needs at their shortest (median),8.645,
+takeoff,imagination; needs cut from pieces; no competition; takeoffs only,36,new needs met late (median),149.000,
+takeoff,imagination; needs cut from pieces; no competition; takeoffs only,36,share of needs met late that are new,0.300,
+takeoff,imagination; needs cut from pieces; no competition; takeoffs only,36,length of needs at their shortest (median),8.675,
+takeoff,no imagination; needs cut from pieces; no competition,40,runs that take off,15,
+takeoff,no imagination; needs cut from pieces; no competition,40,needs met late (median),284.500,
+takeoff,no imagination; needs cut from pieces; no competition,40,new needs met late (median),94.000,
+takeoff,no imagination; needs cut from pieces; no competition,40,exploring rate at the end,0.507,0.021
+takeoff,no imagination; needs cut from pieces; no competition,40,length of needs at the end,9.367,0.070
+takeoff,no imagination; needs cut from pieces; no competition,40,length of needs at their shortest (median),8.590,
+takeoff,no imagination; needs cut from pieces; no competition; takeoffs only,15,new needs met late (median),112.000,
+takeoff,no imagination; needs cut from pieces; no competition; takeoffs only,15,share of needs met late that are new,0.329,
+takeoff,no imagination; needs cut from pieces; no competition; takeoffs only,15,length of needs at their shortest (median),8.530,
+protect,copying 95% accurate; 0% stored outside; no one protects,150,payoff,1.724,0.036
+protect,copying 95% accurate; 0% stored outside; everyone protects,150,payoff,1.982,0.034
+protect,copying 95% accurate; 0% stored outside; everyone protects the wrong things,150,payoff,1.798,0.030
+protect,copying 95% accurate; 0% stored outside; everyone forgets at random,150,payoff,1.824,0.034
+protect,copying 95% accurate; 0% stored outside,150,gain if everyone protects,0.150,0.031
+protect,copying 95% accurate; 0% stored outside; half protect at first,150,share protecting at the end,0.120,0.027
+protect,copying 95% accurate; 50% stored outside; no one protects,150,payoff,2.260,0.031
+protect,copying 95% accurate; 50% stored outside; everyone protects,150,payoff,2.437,0.029
+protect,copying 95% accurate; 50% stored outside; everyone protects the wrong things,150,payoff,2.279,0.034
+protect,copying 95% accurate; 50% stored outside; everyone forgets at random,150,payoff,2.394,0.030
+protect,copying 95% accurate; 50% stored outside,150,gain if everyone protects,0.078,0.019
+protect,copying 95% accurate; 50% stored outside; half protect at first,150,share protecting at the end,0.033,0.015
+protect,copying 95% accurate; 90% stored outside; no one protects,150,payoff,3.023,0.027
+protect,copying 95% accurate; 90% stored outside; everyone protects,150,payoff,2.998,0.023
+protect,copying 95% accurate; 90% stored outside; everyone protects the wrong things,150,payoff,3.040,0.033
+protect,copying 95% accurate; 90% stored outside; everyone forgets at random,150,payoff,3.215,0.027
+protect,copying 95% accurate; 90% stored outside,150,gain if everyone protects,-0.008,0.012
+protect,copying 95% accurate; 90% stored outside; half protect at first,150,share protecting at the end,0.020,0.011
+protect,copying 95% accurate; 100% stored outside; no one protects,150,payoff,3.261,0.021
+protect,copying 95% accurate; 100% stored outside; everyone protects,150,payoff,3.146,0.020
+protect,copying 95% accurate; 100% stored outside; everyone protects the wrong things,150,payoff,3.297,0.031
+protect,copying 95% accurate; 100% stored outside; everyone forgets at random,150,payoff,3.490,0.022
+protect,copying 95% accurate; 100% stored outside,150,gain if everyone protects,-0.035,0.009
+protect,copying 95% accurate; 100% stored outside; half protect at first,150,share protecting at the end,0.013,0.009
+protect,copying 60% accurate; 0% stored outside; no one protects,150,payoff,1.189,0.020
+protect,copying 60% accurate; 0% stored outside; everyone protects,150,payoff,1.184,0.018
+protect,copying 60% accurate; 0% stored outside; everyone protects the wrong things,150,payoff,1.184,0.020
+protect,copying 60% accurate; 0% stored outside; everyone forgets at random,150,payoff,1.190,0.018
+protect,copying 60% accurate; 0% stored outside,150,gain if everyone protects,-0.004,0.023
+protect,copying 60% accurate; 0% stored outside; half protect at first,150,share protecting at the end,0.533,0.041
+protect,copying 80% accurate; 0% stored outside; no one protects,150,payoff,1.838,0.032
+protect,copying 80% accurate; 0% stored outside; everyone protects,150,payoff,1.935,0.031
+protect,copying 80% accurate; 0% stored outside; everyone protects the wrong things,150,payoff,1.808,0.033
+protect,copying 80% accurate; 0% stored outside; everyone forgets at random,150,payoff,1.837,0.029
+protect,copying 80% accurate; 0% stored outside,150,gain if everyone protects,0.052,0.025
+protect,copying 80% accurate; 0% stored outside; half protect at first,150,share protecting at the end,0.340,0.039
+protect,copying 90% accurate; 0% stored outside; no one protects,150,payoff,1.829,0.035
+protect,copying 90% accurate; 0% stored outside; everyone protects,150,payoff,2.007,0.033
+protect,copying 90% accurate; 0% stored outside; everyone protects the wrong things,150,payoff,1.830,0.036
+protect,copying 90% accurate; 0% stored outside; everyone forgets at random,150,payoff,1.879,0.032
+protect,copying 90% accurate; 0% stored outside,150,gain if everyone protects,0.097,0.028
+protect,copying 90% accurate; 0% stored outside; half protect at first,150,share protecting at the end,0.153,0.030
+protect,copying 99% accurate; 0% stored outside; no one protects,150,payoff,1.594,0.032
+protect,copying 99% accurate; 0% stored outside; everyone protects,150,payoff,1.873,0.027
+protect,copying 99% accurate; 0% stored outside; everyone protects the wrong things,150,payoff,1.631,0.034
+protect,copying 99% accurate; 0% stored outside; everyone forgets at random,150,payoff,1.856,0.032
+protect,copying 99% accurate; 0% stored outside,150,gain if everyone protects,0.175,0.029
+protect,copying 99% accurate; 0% stored outside; half protect at first,150,share protecting at the end,0.060,0.019
+protect,copying 100% accurate; 0% stored outside; no one protects,150,payoff,1.555,0.032
+protect,copying 100% accurate; 0% stored outside; everyone protects,150,payoff,1.623,0.023
+protect,copying 100% accurate; 0% stored outside; everyone protects the wrong things,150,payoff,1.583,0.032
+protect,copying 100% accurate; 0% stored outside; everyone forgets at random,150,payoff,1.840,0.037
+protect,copying 100% accurate; 0% stored outside,150,gain if everyone protects,0.044,0.026
+protect,copying 100% accurate; 0% stored outside; half protect at first,150,share protecting at the end,0.060,0.019
+notebook,explorer alone; half the attempts,240,reached the goal,0.300,0.030
+notebook,need and explorer; shared memory,240,reached the goal,0.037,0.012
+notebook,need and explorer; explorer keeps its own,240,reached the goal,0.450,0.032
+values,starts valuing two aspects; questions,800,as it feels,0.519,0.008
+values,starts valuing two aspects; questions,400,how alike two lives end up,0.335,
+values,starts with a little value on everything; questions,800,as it feels,0.774,0.008
+values,starts with a little value on everything; questions,400,how alike two lives end up,0.535,
+values,values everything equally; keeps,800,as it feels,0.830,0.004
+values,values everything equally; keeps,400,how alike two lives end up,1.000,
+values,values everything equally; questions,800,as it feels,0.721,0.009
+values,values everything equally; questions,400,how alike two lives end up,0.496,
+values,starts valuing two aspects; questions and tries,800,as it feels,0.917,0.000
+values,starts valuing two aspects; questions and tries,400,how alike two lives end up,0.959,
+primes,scrambled primes; x~10^3.25,20,rms error/sqrt(x),2.362,
+primes,theory for scrambled primes; x~10^3.25,,rms error/sqrt(x),2.342,
+primes,scrambled primes; x~10^3.75,20,rms error/sqrt(x),3.024,
+primes,theory for scrambled primes; x~10^3.75,,rms error/sqrt(x),2.576,
+primes,scrambled primes; x~10^4.25,20,rms error/sqrt(x),3.420,
+primes,theory for scrambled primes; x~10^4.25,,rms error/sqrt(x),2.790,
+primes,scrambled primes; x~10^4.75,20,rms error/sqrt(x),3.133,
+primes,theory for scrambled primes; x~10^4.75,,rms error/sqrt(x),2.990,
+primes,scrambled primes; x~10^5.25,20,rms error/sqrt(x),3.627,
+primes,theory for scrambled primes; x~10^5.25,,rms error/sqrt(x),3.176,
+primes,scrambled primes; x~10^5.75,20,rms error/sqrt(x),3.621,
+primes,theory for scrambled primes; x~10^5.75,,rms error/sqrt(x),3.353,
+primes,scrambled primes; x~10^6.25,20,rms error/sqrt(x),3.261,
+primes,theory for scrambled primes; x~10^6.25,,rms error/sqrt(x),3.520,
+primes,scrambled primes; x~10^6.75,20,rms error/sqrt(x),3.504,
+primes,theory for scrambled primes; x~10^6.75,,rms error/sqrt(x),3.680,
+primes,scrambled primes; x~10^7.25,20,rms error/sqrt(x),3.642,
+primes,theory for scrambled primes; x~10^7.25,,rms error/sqrt(x),3.833,
+primes,scrambled primes; x~10^7.75,20,rms error/sqrt(x),4.013,
+primes,theory for scrambled primes; x~10^7.75,,rms error/sqrt(x),3.981,

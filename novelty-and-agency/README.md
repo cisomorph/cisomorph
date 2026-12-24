@@ -2,6 +2,8 @@
 
 *Working notes, December 2026. Toy models, not established science. The central idea is by cisomorph; the simulations and drafting were done with Claude Code.*
 
+*A second reading by Claude, with reruns and new tests: [Run it again](run-it-again.md).*
+
 ## The idea
 
 > Chance offers. Necessity steers. Copying remembers.
