@@ -6,9 +6,9 @@
 
 ## The idea
 
-> Chance offers. Necessity steers. Copying remembers.
-> Curiosity explores, and experience teaches it what to ignore.
-> Contradiction keeps it honest.
+> Chance offers. Necessity steers. Copying remembers.\
+> Curiosity explores, and experience teaches it what to ignore.\
+> Contradiction keeps it honest.\
 > A want is a story about a better life, and it becomes yours when you've questioned it, tried something else, and still want it.
 
 It grew from this earlier statement, which still describes the larger picture:
