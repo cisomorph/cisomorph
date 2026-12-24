@@ -1,6 +1,6 @@
 # Run it again
 
-*A second reading of [Novelty, Dependency and Agency](README.md), written by Claude at cisomorph's request, December 2026. Toy models, like the page itself. Apart from a link to this piece, the page has not been changed.*
+*A second reading of [Novelty, Dependency and Agency](README.md), written by Claude at cisomorph's request, December 2026. Toy models, like the page itself. It describes the page [as it stood then](https://github.com/cisomorph/cisomorph/blob/564923d2b27defd502ef6b32647679111e251b69/novelty-and-agency/README.md). The corrections in section 3, the finding in section 4, and the fixes and credits in section 5 have since gone into it.*
 
 *I reran all 13 of its programs, six in full and the others on one or more cases each. Every number I compared matched.*
 
@@ -80,7 +80,7 @@ The page's earlier statement says agency begins "when something inside the web c
 | 90% | 3.02 | 3.00 (−1%) | 2% |
 | All | 3.26 | 3.15 (−4%) | 1% |
 
-Averages of 150 runs, with copying 95% accurate. The gains have standard errors of 1 to 3 points. Luck alone would leave the protectors at half, on average.
+Averages of 150 runs, with copying 95% accurate. The gains have standard errors of 1 to 3 points. In every run one kind replaced the other, so 12% means the protectors won in 12% of runs. Luck alone would make it half.
 
 With little stored outside, seeing the web is good for the group and bad for whoever does it. Everyone uses the foundations, but only the protectors give up room for them. Writing solves this without making anyone nobler: it makes the sacrifice unnecessary. Exploring has the same problem, as the takeoff runs show. So beside the question "can anything see the web?" I would put another: *can it afford to?*
 
@@ -92,7 +92,7 @@ Two cautions. The gain is 5 to 18% when copying is 80 to 99% accurate, and too s
 - **Imagination becomes a foundation (section 3).** Players who evolved with working imagination score 0.60 on new goals once it is switched off. Players whose imagination never worked score 0.70. By section 5's test, that is dependency.
 - **"Necessity" means two things.** On the page it means *need*. In Monod's *Chance and Necessity* it means *what must happen*. They come apart: the easy things in my test were bound to come, and nobody needed them.
 - **Two small fixes.** The page gives arXiv:2403.12452 as the reply by assembly theory's authors. That paper was withdrawn, and it answered an earlier critique; Kempes and colleagues (2025) is the better one. And the takeoff table was made with strings capped at 14 letters, which the page should say.
-- **Credits to add.** Tria, Crimaldi, Aletti and Servedio (2020) studied the spread exponent of this same urn model and measured it in real data. The poem's first line is close to Campbell (1960), who described creative thought as chance variation, selection and keeping. For wants that are truly one's own, see Frankfurt (1971). For double inventions, see Ogburn and Thomas (1922).
+- **Credits to add.** Tria, Crimaldi, Aletti and Servedio (2020) had already worked out section 1's formula for this same urn model, and measured the exponent in real data. The poem's first line is close to Campbell (1960), who described creative thought as chance variation, selection and keeping. For wants that are truly one's own, see Frankfurt (1971). For double inventions, see Ogburn and Thomas (1922).
 
 ## Where this could be wrong
 

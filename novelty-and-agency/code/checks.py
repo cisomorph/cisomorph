@@ -61,6 +61,7 @@ def protect():
         for p,l in (('fashion','no one protects'),('web','everyone protects'),('scrambled','everyone protects the wrong things'),('random','everyone forgets at random')): say('protect',f'{c}; {l}',150,'payoff',*pay[p])
         a,b=pay['web'],pay['fashion']; say('protect',c,150,'gain if everyone protects',a[0]/b[0]-1,a[0]/b[0]*((a[1]/a[0])**2+(b[1]/b[0])**2)**.5)
         say('protect',f'{c}; half protect at first',150,'share protecting at the end',*mean([r[0][13] for r in G['mixed']]))
+        say('protect',f'{c}; half protect at first',150,'runs where the protectors die out',sum(float(r[0][13])==0 for r in G['mixed']),'')
 
 def notebook():
     """Section 6. In 'both apart' the exploring half looks only among the ideas it found itself."""

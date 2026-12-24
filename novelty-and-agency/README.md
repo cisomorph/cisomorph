@@ -9,13 +9,15 @@
 > Chance offers. Necessity steers. Copying remembers.
 > Curiosity explores, and experience teaches it what to ignore.
 > Contradiction keeps it honest.
-> A want is a story about a better life, and it becomes yours when you've questioned it and still want it.
+> A want is a story about a better life, and it becomes yours when you've questioned it, tried something else, and still want it.
 
 It grew from this earlier statement, which still describes the larger picture:
 
 > Accidents create novelty. Copying spreads it (memes). Dependency deepens it (the apple pie). Agency begins when something inside the web can see the web, and choose what to add or forget.
 
 The apple pie is Carl Sagan's: to make one from scratch, you must first invent the universe. Every invention rests on earlier inventions.
+
+*Chance offers. Necessity steers. Copying remembers* is close to Campbell (1960), who described creative thought as blind variation, selection and retention.
 
 ## Summary in plain language
 
@@ -25,7 +27,7 @@ The apple pie is Carl Sagan's: to make one from scratch, you must first invent t
 
 **What the models suggest**
 
-- **Chance leaves a fingerprint.** When accidents simply average out, a system strays from expectation at about the square root of its size. The Riemann Hypothesis says something of the same form about the primes. When copying is strong, early accidents become lasting history instead. *(Section 1)*
+- **Chance leaves a fingerprint.** When accidents simply average out, a system strays from expectation at about the square root of its size. The Riemann Hypothesis says something of the same form about the primes, though they show what *must* happen, not chance: scattered at random, they would stray much further. When copying is strong, early accidents become lasting history instead. *(Section 1)*
 - **Necessity follows need.** Needed inventions take on the rhythm of the needs behind them, whether steady, random or runaway. *(Section 1)*
 - **Imagination pays when the world keeps changing.** It spread by selection in worlds full of novelty, and mostly did not in familiar ones. *(Sections 2–4)*
 - **Depth needs memory outside any one mind.** Inventions built on inventions only went deep when the foundations were kept somewhere safer than people's heads, as writing does. Then it also became useful to let go of them. *(Section 5)*
@@ -104,6 +106,8 @@ This covers emergence through memory and reinforcement, such as ant trails. It d
 **What this does and does not show**
 
 - It is a shared mathematical form, not a shared cause. Primes are completely determined; the walks are random.
+- θ says how fast an error grows, not how big it is. Primes kept just as common, but scattered at random, stray about 18 times further than the real ones near 10⁸ (`checks.py primes`).
+- The primes have their own reason for sitting near ½. Every zero with β below ½ has a mirror image above ½, so the error cannot grow much slower than √x. RH says it grows no faster, which means the primes stray as little as they can. They are a picture of what *must* happen, not of chance.
 - A θ near ½ is common wherever independent events add up, so finding it elsewhere is not evidence of a link to RH.
 - A calculation up to 10⁸ is not evidence for RH, which concerns all x.
 
@@ -142,7 +146,7 @@ and for ν < ρ, θ = 1. Exact calculation (`crossover.cpp`) and long-range extr
 | θ at 100,000 steps | 1.00 | 0.84 | 0.73 | 0.56 | 0.50 | 0.50 |
 | Long-run formula | 1 | 0.80 | 0.67 | 0.50 | 0.50 | 0.50 |
 
-So early accidents leave a lasting mark when copying is more than half as strong as the opening of new possibilities, and are washed out when it is less. This is standard behaviour for urn models, not a new theorem. It has the same form as RH: an error made of power-law terms, and a question of whether any exponent exceeds ½.
+So early accidents leave a lasting mark when copying is more than half as strong as the opening of new possibilities, and are washed out when it is less. This is standard behaviour for urn models, not a new theorem. It has the same form as RH: an error made of power-law terms, and a question of whether any exponent exceeds ½. Tria, Crimaldi, Aletti and Servedio (2020) had already worked out the same formula for this model, and shown that hidden differences between histories can raise θ to 1.
 
 **In symbols.** After $`n`$ draws with $`D`$ distinct things found so far, the chance that the next one is new is
 
@@ -190,7 +194,7 @@ P(\text{work on a need}) = \min\left(1,\ \frac{B}{20}\right), \qquad B = \text{n
 
 In words: a bigger gap draws more effort, which closes the gap. That is why inventions follow needs. Where pressure is ignored, this probability is fixed at ½.
 
-**Double inventions are not evidence of need.** Cases such as Newton and Leibniz, or Bell and Gray, are often read that way. Here a pointless fad produced more doubles than real need did. Doubles show that attention was concentrated, not why.
+**Double inventions are not evidence of need.** Cases such as Newton and Leibniz, or Bell and Gray, are often read that way. Ogburn and Thomas (1922) listed 148 of them. Here a pointless fad produced more doubles than real need did. Doubles show that attention was concentrated, not why.
 
 When inventions breed needs but effort is limited, needs outrun invention and the backlog grows. θ was 0.21 over 100,000 ticks and 0.42 over 1,000,000, apparently heading for ½ as invention settles at the fastest pace effort allows.
 
@@ -250,7 +254,7 @@ In words: habit, plus how well things turn out in the mind, minus the cost of th
 
 ## 4. Do novelty and imagination feed each other?
 
-In `loop.cpp`, players joined strings into new strings, and needs that were met were replaced by ones made from pieces of existing inventions. "Takeoff" means more than 300 needs met in the last 300 generations. It was noticed in a first batch (3 of 12 runs, against 0 of 24 controls), then tested on fresh runs:
+In `loop.cpp`, players joined strings into new strings, and needs that were met were replaced by ones made from pieces of existing inventions. "Takeoff" means more than 300 needs met in the last 300 generations. It was noticed in a first batch (3 of 12 runs, against 0 of 24 controls), then tested on fresh runs, with strings capped at 14 letters instead of 24:
 
 | Self-made needs | Takeoffs |
 |---|---|
@@ -261,6 +265,8 @@ In `loop.cpp`, players joined strings into new strings, and needs that were met 
 One-sided Fisher p ≈ 2 × 10⁻⁶ against the two controls combined.
 
 The loop is real in this model but did not usually bring depth. In 8 of the 11 takeoffs, inventions averaged about 1.5–3.3 building steps, against about 5 in the runs without takeoff: a lot of spread, little depth.
+
+**What takes off is mostly repetition.** The takeoff itself held up in 200 more runs of each kind: 54 took off with imagination, and none without it or with it scrambled. But in those 54 the needs shrank to about 3 letters at their shortest, against 5 without imagination, and only 4% of the needs met late were being met for the first time. When new needs were kept at a steady length, none of 200 runs took off. This world mostly learned to want what it could already make (`checks.py takeoff`).
 
 Walker's assembly measure, A = Σ e^(aᵢ)(nᵢ − 1)/N_T, was calculated with exact assembly indices. It did not track agency: it fell to about 7 in the largest takeoff. It was also higher with selection between players switched off (median 589 against 219). That is not a fair test of the theory, because players still kept their own best inventions, so some selection remained.
 
@@ -312,6 +318,21 @@ DNA, speech, writing and computing can all be read as storage of this kind. This
 | Everything stored outside | 34.8 | **196** |
 
 Once foundations are safe elsewhere, holding on to them takes up room needed for new things.
+
+**Who pays for protecting.** With nothing stored outside, protecting hardly changed depth, but it did change payoff. Groups were run with everyone protecting foundations, with no one doing so, and half and half, where children keep their parent's way:
+
+| Foundations stored outside | Gain in payoff if everyone protects | Half and half: runs where the protectors died out |
+|---|---|---|
+| None | **+15%** | 88% |
+| Half | **+8%** | 97% |
+| 90% | −1% | 98% |
+| All | −4% | 99% |
+
+Averages of 150 runs, with copying 95% accurate. The gains have standard errors of 1 to 3 points. By luck alone, the protectors would die out in half the runs.
+
+With little stored outside, protecting helped the group and cost whoever did it: everyone uses the foundations, but only the protectors give up room for them. So seeing the web was not enough here, because those who acted on it were replaced by those who did not. Outside storage did not save the protectors. It made them unnecessary.
+
+Two cautions. With nothing stored, the gain was 5 to 18% when copying was 80 to 99% accurate, and too small to be sure of at 60% or 100%. And dropping things at random also earned something: 6% in the first row, and about as much as protecting, or more, once half was stored (`checks.py protect`).
 
 ## 6. Exploring
 
@@ -445,7 +466,7 @@ In words: drop what does half as well as your best, and ask questions when life 
 
 ## 7. Wanting
 
-The view here is that a want comes from a story, memory or idea that would make life better in some way, and is not a need. A need starts from something missing; a want starts from something imagined. One addition was agreed: a want becomes *yours* when you have questioned the story behind it and still want it.
+The view here is that a want comes from a story, memory or idea that would make life better in some way, and is not a need. A need starts from something missing; a want starts from something imagined. One addition was agreed: a want becomes *yours* when you have questioned the story behind it and still want it. Section 8 suggests that questioning alone is not enough, which is why the opening adds *tried something else*.
 
 In `wanting.py`, needs are met for everyone, which sets quality of life at 0. A want is a story with a promised gain, made by recombining remembered experiences, and pursuing it takes time. Players also hear stories from others. Some of those are *planted*: they promise more and do harm. Examining a want costs a little time, gives a rough taste of the real result, and drops the want if the taste is bad. Average quality of life over 400 lives:
 
@@ -480,7 +501,7 @@ In `wanting.py`, needs are met for everyone, which sets quality of life at 0. A 
 
 In words: we pick the story that promises most, so it usually promises too much. Reality delivers about half, give or take luck. Examining takes a rough taste of $`g`$ before committing.
 
-**What it cannot show:** that any player really wants anything. "Better" was defined from outside, the players could not question that definition, and examination here means testing a result, not reflecting on whether one wants to be someone who wants it.
+**What it cannot show:** that any player really wants anything. "Better" was defined from outside, the players could not question that definition, and examination here means testing a result, not reflecting on whether one wants to be someone who wants it. For Frankfurt (1971), it is that kind of reflection that makes a want truly one's own.
 
 ## 8. Changing what "better" means
 
@@ -535,9 +556,12 @@ The only player that falls short by its own standards is the one that keeps tryi
 | Player | κ = 0 | κ = 0.001 | κ = 0.01 |
 |---|---|---|---|
 | Suits itself | 0.26 | 0.26 | 0.25 |
+| Questions | 0.30 | 0.25 | 0.27 |
 | Questions, and tries | **0.96** | 0.92 | 0.85 |
 
 If better is discovered, two honest searchers with the same nature end up agreeing. The more it is created, the more their histories pull them apart. Section 1 found that a single history could not separate "created" from "there all along" in one model. Comparing *repeated* lives can, at least here. Only a player that truly searches gives a clear answer, and real lives cannot be run twice.
+
+**Questioning alone was not enough.** Twins that only questioned ended up no more alike than strangers: mostly, they kept to what they had been handed. Twins that also tried what they did not value ended up with nearly the same values, as long as their nature was fixed or changed slowly. Only then did what they valued stop depending on what they had been handed. That is why the opening says a want becomes yours when you have questioned it, *tried something else*, and still want it.
 
 **Limits.** Splitting life into values and feelings was a choice made here, and it takes for granted that how life feels is worth listening to. A player whose feelings mislead it, as in addiction, would be led astray by the same rule. The rule for changing values was also given, so these players change their idea of better without choosing how to change it.
 
@@ -548,10 +572,11 @@ That self-serving values are satisfied by definition is a known idea in philosop
 | Claim | Status |
 |---|---|
 | Novelty favours imagination | Supported in a toy model |
-| Imagination lets self-made novelty take off | Supported in a toy model, in about a quarter of runs |
+| Imagination lets self-made novelty take off | Supported in a toy model, in about a quarter of runs. What takes off is mostly repetition |
 | Outside storage lets dependency build depth | Supported in a toy model |
 | Letting go helps once foundations are stored | Supported in a toy model |
-| Novelty has a ½ line of the same form as RH | Holds in the triggering model. Still an analogy to RH itself |
+| Protecting foundations pays | For the group, in a toy model, when little is stored outside. Not for whoever does it |
+| Novelty has a ½ line of the same form as RH | Holds in the triggering model; already published by others. Still an analogy to RH itself |
 | θ off ½ means discoveries build on each other | Rejected in both directions |
 | θ off ½ means early luck, or a hidden difference, keeps mattering | Supported in these models |
 | Necessity by itself pushes θ below ½ | Rejected. True only if the needs arrive steadily |
@@ -569,7 +594,7 @@ That self-serving values are satisfied by definition is a known idea in philosop
 | Something must also go looking for them | Supported in a toy model, when a change is quiet |
 | Wants built from stories improve life beyond needs | Supported in a toy model, partly by construction |
 | Examining wants protects against planted stories | Supported in a toy model, when examining is cheap |
-| Examined wants are truly one's own | A proposed definition, not something tested |
+| Examined wants are truly one's own | A proposed definition. In the repeated lives of section 8, questioning alone was not enough; it also took trying |
 | Living up to one's own values shows they are good ones | Rejected, with a proof for this model |
 | Better values can be found by questioning and trying | Supported in a toy model, when nature is fixed or changes slowly |
 | Valuing whatever one has is always self-deception | Rejected. It can come true when living shapes nature |
@@ -584,7 +609,7 @@ That self-serving values are satisfied by definition is a known idea in philosop
 - Outside storage was free, perfect and supplied, not invented by the players.
 - Forgetting followed fixed rules in the runs reported here, so nobody freely chose what to forget.
 - An early version of the loop experiment forced inventions to grow by construction. It was corrected before the results above.
-- Assembly theory itself is contested: critics argue its index amounts to a form of data compression (Zenil and colleagues, arXiv:2403.06629), and its authors disagree (arXiv:2403.12452).
+- Assembly theory itself is contested: critics argue its index amounts to a form of data compression (Zenil and colleagues, arXiv:2403.06629), and its authors disagree (Kempes and colleagues, arXiv:2406.12176).
 
 ## Next tests
 
@@ -620,21 +645,27 @@ g++ -O2 -std=c++17 -o loop code/loop.cpp
 ./loop self_made 101 14              # condition, seed, size limit
 g++ -O2 -std=c++17 -o web code/web.cpp
 ./web fashion .95 1 1 8 0 400 200    # policy, accuracy, foundations required, seed, memory, library, generations, people
+python3 code/checks.py primes        # the added checks: primes, takeoff or protect
 ```
 
 Conditions for `loop`: `self_made`, `no_imagination`, `scrambled`, `outside`, `frozen`, `no_selection`. The last was only run at size limit 14, because it was too slow at 24.
 
-Raw output for the novelty, necessity, exploring, taste, reconsidering, wanting and better tests and for sections 4 and 5 is in [`results/`](results). Except for `wanting.csv` and `better.csv`, files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `explore_long.csv` has the seed as its first column; as do `taste.csv` and `taste_followup.csv`; the code calls the explorer `different` and the wanderer `newest`. The last column of the taste files is the final weight on irrelevant differences relative to relevant ones (`inf` when all relevant ones were ignored in some run). `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
+Raw output for the novelty, necessity, exploring, taste, reconsidering, wanting and better tests and for sections 4 and 5 is in [`results/`](results). Except for `wanting.csv`, `better.csv`, `checks.csv` (the added checks) and `replay.csv` (for [Run it again](run-it-again.md)), files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `explore_long.csv` has the seed as its first column; as do `taste.csv` and `taste_followup.csv`; the code calls the explorer `different` and the wanderer `newest`. The last column of the taste files is the final weight on irrelevant differences relative to relevant ones (`inf` when all relevant ones were ignored in some run). `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
 
 ## References
 
+- Campbell, D. T. (1960). Blind variation and selective retention in creative thought as in other knowledge processes. *Psychological Review* 67, 380–400.
 - Dawkins, R. (1976). *The Selfish Gene*. Source of the word "meme".
+- Frankfurt, H. G. (1971). Freedom of the will and the concept of a person. *Journal of Philosophy* 68, 5–20.
 - Henrich, J. (2004). Demography and cultural evolution. *American Antiquity* 69. Disputed by Vaesen and colleagues.
+- Kempes, C. P. et al. (2025). Assembly theory and its relationship with computational complexity. *npj Complexity* 2, 27. [arXiv:2406.12176](https://arxiv.org/abs/2406.12176)
 - Lehman, J. & Stanley, K. O. (2011). Abandoning objectives: evolution through the search for novelty alone. *Evolutionary Computation* 19(2), 189–223.
 - Maynard Smith, J. & Szathmáry, E. (1995). *The Major Transitions in Evolution*.
+- Ogburn, W. F. & Thomas, D. (1922). Are inventions inevitable? *Political Science Quarterly* 37, 83–98.
 - Schoenfeld, L. (1976). Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II. *Mathematics of Computation*. The explicit √x log x bound under RH.
 - Schütz, G. M. & Trimper, S. (2004). Elephants can always remember. *Physical Review E* 70, 045101(R).
 - Sharma, A. et al. (2023). Assembly theory explains and quantifies selection and evolution. *Nature* 622, 321–328.
 - Tria, F., Loreto, V., Servedio, V. D. P. & Strogatz, S. H. (2014). The dynamics of correlated novelties. *Scientific Reports* 4, 5890.
 - Tria, F., Loreto, V. & Servedio, V. D. P. (2018). Zipf's, Heaps' and Taylor's laws are determined by the expansion into the adjacent possible. *Entropy* 20, 752. [doi:10.3390/e20100752](https://doi.org/10.3390/e20100752)
+- Tria, F., Crimaldi, I., Aletti, G. & Servedio, V. D. P. (2020). Taylor's law in innovation processes. *Entropy* 22, 573. [doi:10.3390/e22050573](https://doi.org/10.3390/e22050573)
 - Radiolab (2007). [Emergence](https://radiolab.org/podcast/91500-emergence/transcript).
