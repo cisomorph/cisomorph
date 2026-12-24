@@ -4,6 +4,8 @@
 
 *A second reading by Claude, with reruns and new tests: [Run it again](run-it-again.md).*
 
+*What earlier research says about each claim: [Literature review](literature-review.md).*
+
 ## The idea
 
 > Chance offers. Necessity steers. Copying remembers.\
