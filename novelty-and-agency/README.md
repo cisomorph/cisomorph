@@ -30,10 +30,11 @@ The apple pie is Carl Sagan's: to make one from scratch, you must first invent t
 - **Exploring wins when the obvious path is wrong**, but only with a sense of what matters. That sense can be learned from experience, by ruling out the differences that make no difference. *(Section 6)*
 - **An open mind has to go looking.** Waiting for contradictions works well until a better way appears without anything going wrong. A little deliberate searching fixes that. *(Section 6)*
 - **Wants are worth questioning, but not endlessly.** Questioning protected players from planted stories. Too much of it was worse than none. *(Section 7)*
+- **Living up to your values does not show they are good ones.** Better values were found by questioning them *and* trying things not yet valued. But when living shapes who you are, valuing the life you have can come true. *(Section 8)*
 
 **What this does not show**
 
-- It does not prove free will. Every player followed rules, and what counted as "better" was always decided for them. A person can question what "better" means and change the answer. No player here could.
+- It does not prove free will. In the last test players could change what "better" meant, but the rule for changing it was still given to them.
 - It does not show that the Riemann Hypothesis causes anything. The link is a shared mathematical form.
 - Several of the main effects were already known to researchers, and are credited where they appear.
 - Success in a toy model shows that an idea *can* work, not that the world works that way.
@@ -74,11 +75,27 @@ Write the typical deviation after n steps as n^θ. `surprise.py` measured θ for
 
 For the memory walks, ½ is a real dividing line: below it, chance washes out the past; above it, early accidents get locked in (Schütz & Trimper 2004).
 
+**In symbols.** Each step of a memory walk is +1 or −1, where $`S_n`$ is the total so far and $`a`$ is the strength of memory:
+
+```math
+P(\text{next step} = +1) = \tfrac12\left(1 + a\,\frac{S_n}{n}\right), \qquad \text{typical size of } S_n \sim n^{\theta}, \qquad \theta = \max\left(\tfrac12,\ a\right)
+```
+
+In words: the more the past leaned one way, the more the next step leans that way too. Below $`a = \tfrac12`$ that pull is too weak to matter in the long run. (Exactly at ½ there is an extra logarithm.)
+
 **Why emergence belongs here**
 
 That dividing line is where this kind of emergence begins. Below it, the whole behaves like a crowd of independent parts. Above it, the parts are bound together by their shared history, and a lasting pattern appears that no single step contains.
 
 The error in counting primes can be written as a sum of terms of size x^ρ, and RH says every ρ that matters has real part exactly ½. The memory walks have a growth term of the same shape, n^a. Read this way, RH says the primes sit *on* the line: they show no lasting drift stronger than chance would allow. Emergence, in this sense, is what lies beyond it.
+
+**In symbols.** Counting primes with the standard weighted count $`\psi(x)`$, the exact error is a sum over the zeros $`s_k = \beta_k + i\gamma_k`$ of the zeta function:
+
+```math
+\psi(x) = x - \sum_k \frac{x^{s_k}}{s_k} - (\text{small terms}), \qquad \left|x^{s_k}\right| = x^{\beta_k}, \qquad \text{RH: every } \beta_k = \tfrac12
+```
+
+In words: $`x`$ is the smooth prediction, and each zero adds a wave. RH says no wave grows faster than $`\sqrt{x}`$.
 
 This covers emergence through memory and reinforcement, such as ant trails. It does not cover every kind: the self-correcting system in section 2 is also organised, and its θ is near 0, *below* the line. So the more general suggestion is that ½ marks the point where accidents average out: above it they are amplified, below it they are corrected. It does not mark independence, as the test below shows.
 
@@ -125,6 +142,14 @@ and for ν < ρ, θ = 1. Exact calculation (`crossover.cpp`) and long-range extr
 
 So early accidents leave a lasting mark when copying is more than half as strong as the opening of new possibilities, and are washed out when it is less. This is standard behaviour for urn models, not a new theorem. It has the same form as RH: an error made of power-law terms, and a question of whether any exponent exceeds ½.
 
+**In symbols.** After $`n`$ draws with $`D`$ distinct things found so far, the chance that the next one is new is
+
+```math
+P(\text{new}) = \frac{N_0 + \nu D}{N_0 + (\nu+1)D + \rho n}, \qquad \text{spread of } D \sim (\text{mean of } D)^{\theta}
+```
+
+In words: every find adds $`\nu`$ to the possibilities on top (opening the new), while every draw adds $`\rho`$ copies to the bottom (copying the old). Here $`N_0`$ is the number of possibilities at the start.
+
 **A limit that matters for the philosophy.** One version of the triggering model, the Poisson–Dirichlet process, gives sequences whose probability does not depend on order. By de Finetti's theorem, such a process is mathematically identical to one where each history draws *independently* from its own hidden list, fixed at the start. In that case, no amount of data from the sequence can tell "the new was created along the way" from "the new was there all along, unseen". The primes are the extreme example of the second kind.
 
 ### Created or discovered, needed or stumbled upon
@@ -155,6 +180,14 @@ Standard errors are 0.02 or less. "Invented twice" means a second, independent i
 
 What does mark necessity is the **gap** between needs and inventions. With random needs and building pressure, the count of inventions varied by about 153 between histories, but the gap varied by only about 3, and did not grow with time. When the same pressure was ignored, the gap's spread grew from 58 to 190. So necessity shows up as invention *tracking* need, and can only be seen if the needs are recorded too.
 
+**In symbols.** Where pressure builds, with $`B`$ the backlog of unmet needs, each searcher works on a need with probability
+
+```math
+P(\text{work on a need}) = \min\left(1,\ \frac{B}{20}\right), \qquad B = \text{needs so far} - \text{inventions so far}
+```
+
+In words: a bigger gap draws more effort, which closes the gap. That is why inventions follow needs. Where pressure is ignored, this probability is fixed at ½.
+
 **Double inventions are not evidence of need.** Cases such as Newton and Leibniz, or Bell and Gray, are often read that way. Here a pointless fad produced more doubles than real need did. Doubles show that attention was concentrated, not why.
 
 When inventions breed needs but effort is limited, needs outrun invention and the backlog grows. θ was 0.21 over 100,000 ticks and 0.42 over 1,000,000, apparently heading for ½ as invention settles at the fastest pace effort allows.
@@ -175,6 +208,14 @@ These outcomes follow from whether effort responds to unmet need, which was set 
 | Planner, scrambled imagination | −0.3 → −0.3 | 0.05 | 92 |
 
 F was a proposed measure of agency: how much an imagined future tells you about an action once the present situation is known.
+
+**In symbols.** With action $`A`$, imagined future $`Z`$ and present situation $`S`$:
+
+```math
+F = I(A; Z \mid S) = \sum_{s} P(s) \sum_{a,z} P(a,z \mid s)\, \log_2 \frac{P(a,z \mid s)}{P(a \mid s)\,P(z \mid s)}
+```
+
+In words: how many bits the imagined future adds about the action, once the situation is known. If good reasoning always turns the same situation into the same choice, nothing is left to add, and $`F = 0`$.
 
 **Two proposals failed here.**
 
@@ -197,6 +238,14 @@ In `evolve.py`, populations started with no imagination and a random picture of 
 
 Novelty made imagination pay, and made it accurate. Results varied: use ranged from 23% to 100% across the always-new histories, and from 5% to 95% across the unchanging ones.
 
+**In symbols.** For each possible rule $`r`$, a player that imagines $`M`$ endings scores
+
+```math
+\text{score}(r) = \text{reflex}(r) + w\cdot\frac{1}{M}\sum_{m=1}^{M} \text{payoff}\left(\text{imagined ending}_{r,m}\right), \qquad \text{fitness} = \text{average payoff} - 0.005\,M
+```
+
+In words: habit, plus how well things turn out in the mind, minus the cost of thinking. The trust $`w`$, the amount $`M`$ and the accuracy of the imagined endings all evolved.
+
 ## 4. Do novelty and imagination feed each other?
 
 In `loop.cpp`, players joined strings into new strings, and needs that were met were replaced by ones made from pieces of existing inventions. "Takeoff" means more than 300 needs met in the last 300 generations. It was noticed in a first batch (3 of 12 runs, against 0 of 24 controls), then tested on fresh runs:
@@ -213,11 +262,31 @@ The loop is real in this model but did not usually bring depth. In 8 of the 11 t
 
 Walker's assembly measure, A = Σ e^(aᵢ)(nᵢ − 1)/N_T, was calculated with exact assembly indices. It did not track agency: it fell to about 7 in the largest takeoff. It was also higher with selection between players switched off (median 589 against 219). That is not a fair test of the theory, because players still kept their own best inventions, so some selection remained.
 
+**In symbols.** Walker's assembly measure, for $`N`$ kinds of object:
+
+```math
+A = \sum_{i=1}^{N} e^{a_i}\,\frac{n_i - 1}{N_T}
+```
+
+Here $`a_i`$ is the fewest joining steps needed to build object $`i`$, $`n_i`$ is how many copies exist, and $`N_T`$ is the total number of objects. In words: depth counts exponentially, but only for things that have been copied. A single copy contributes nothing.
+
 ## 5. Dependency, storage and forgetting
 
 **Dependency test:** B depends on A if removing A from history makes B unreachable. Coming later is not enough.
 
 In `web.cpp`, every invention is a recipe made from two earlier things, and works only while all its foundations survive. Depth is the number of distinct building steps. It earns no bonus.
+
+**In symbols.** For an invention $`T`$ made from $`x`$ and $`y`$:
+
+```math
+\text{anc}(T) = \text{anc}(x)\cup\text{anc}(y)\cup\{T\}, \qquad \text{depth}(T) = |\text{anc}(T)|
+```
+
+```math
+T \text{ works} \iff \text{every } f \in \text{anc}(T) \text{ is known by someone or stored outside}
+```
+
+In words: anc is everything the invention rests on, itself included. Losing one foundation breaks everything above it, so the deeper something is, the more ways it can fail.
 
 **A failed prediction.** Reliable copying was expected to unlock depth. Raising accuracy from 60% to 100% left depth between about 5 and 7.
 
@@ -276,6 +345,14 @@ Lehman and Stanley (2011) had already reported the main effect, that searching f
 
 **What it does not show:** that exploring produces new *wants*. The explorer found things nobody was looking for, but never adopted one as a goal. Its measure of difference was also given to it; the next part lets it be learned.
 
+**In symbols.** The explorer builds on the idea $`i`$ with the largest newness, its average distance to its 10 nearest neighbours among known ideas:
+
+```math
+\text{newness}(i) = \frac{1}{10}\sum_{j \in \text{10 nearest}} d(i,j), \qquad d(i,j) = \sqrt{\sum_{k} w_k^2\,(i_k - j_k)^2}
+```
+
+In words: an idea is new if little like it is already known. Without taste, every difference $`k`$ counts equally ($`w_k = 1`$), including the pointless ones.
+
 ### Taste: experience, and knowing what you don't want
 
 The proposal tested here is that taste comes from experience and from learning what one does *not* want. There are two ways to do that:
@@ -316,6 +393,14 @@ There is an echo of the primes here. The Sieve of Eratosthenes never looks for p
 
 **Limits:** the learner was given the rule for judging differences and could recognise a find when it met one. Differences here either mattered or did not, which makes decisiveness safe. Where the irrelevant can later become relevant, ruling things out for good could be costly.
 
+**In symbols.** Taste is learned by asking how much ideas differed in aspect $`k`$ when they led to the *same* find. Call that spread $`\sigma_k`$:
+
+```math
+w_k \propto \frac{1}{\sigma_k + 0.02}, \qquad \text{decisive taste: } w_k = 0 \ \text{ if } \ w_k < \tfrac12 \max_j w_j
+```
+
+In words: if ideas can differ widely in some respect and still give the same result, that respect does not matter.
+
 ### Reconsidering: staying open until a contradiction
 
 Ruling things out for good is only safe if what matters never changes. The rule tested here is: *keep an open mind, and when you meet a contradiction, ask questions.*
@@ -348,6 +433,14 @@ That passive learners miss silent improvements, and that a little deliberate che
 
 **Limits:** the test for a contradiction and the size of the changes were set by hand, and players retested before changing their view. Believing a contradiction at once was not tried.
 
+**In symbols.** With $`f_k`$ finds in $`n_k`$ tries of kind $`k`$:
+
+```math
+\text{rule out } k \ \text{ if } \ \frac{f_k}{n_k} < \tfrac12 \max_j \frac{f_j}{n_j} \quad (n_k \ge 20), \qquad \text{contradiction if} \ \text{ finds in 100 tries} < \tfrac12\,(\text{finds expected})
+```
+
+In words: drop what does half as well as your best, and ask questions when life gives you less than half of what you believed it would. Two finds among the last 10 results from something ruled out also count as a contradiction.
+
 ## 7. Wanting
 
 The view here is that a want comes from a story, memory or idea that would make life better in some way, and is not a need. A need starts from something missing; a want starts from something imagined. One addition was agreed: a want becomes *yours* when you have questioned the story behind it and still want it.
@@ -377,7 +470,76 @@ In `wanting.py`, needs are met for everyone, which sets quality of life at 0. A 
 - One's own stories need questioning too. Examining them raised quality from about 41 to 43.5.
 - **Questioning can be overdone.** The figures above use an examination of 5 ticks, against 50 to pursue a want. At 15 ticks it paid only if there were planted stories to catch (34.6 against 29.4 with half planted, but 36.5 against 42.8 with none). At 50 it did worse than not examining at all.
 
+**In symbols.** For a player's own story, made from two remembered experiences $`e_i, e_j`$ and a spark $`\varepsilon`$:
+
+```math
+\text{promise } p = \max_{\text{5 stories}}\left(\frac{e_i + e_j}{2} + \varepsilon\right), \qquad \text{real gain } g = \frac{p}{2} + \text{luck}, \qquad \text{keep the want if } g + \text{noise} > 0
+```
+
+In words: we pick the story that promises most, so it usually promises too much. Reality delivers about half, give or take luck. Examining takes a rough taste of $`g`$ before committing.
+
 **What it cannot show:** that any player really wants anything. "Better" was defined from outside, the players could not question that definition, and examination here means testing a result, not reflecting on whether one wants to be someone who wants it.
+
+## 8. Changing what "better" means
+
+Until here, what counted as better was fixed from outside. In `better.py`, players can change it. That creates a problem: once "better" can move, there is no fixed yardstick. So two things are kept apart: what a player **values**, and how its life **feels** to it, which it can only find out by living.
+
+A life has six aspects. Effort $`a_k`$ is shared among them and has diminishing returns, talents $`r_k`$ differ, and each player starts out valuing only two aspects:
+
+```math
+x_k = r_k\sqrt{a_k}, \qquad \text{judged by its values: } \sum_k w_k x_k, \qquad \text{how it feels: } \sum_k h_k x_k + \text{noise}
+```
+
+Here $`w`$ is what the player values and $`h`$ is its nature, which it cannot see. Living can also shape nature, at a rate $`\kappa`$:
+
+```math
+h \leftarrow (1-\kappa)\,h + \kappa\,\frac{x}{\lVert x\rVert} \qquad (\text{then rescaled to length 1})
+```
+
+If $`\kappa = 0`$, better is **discovered**: it was there all along. The larger $`\kappa`$ is, the more better is **created** by living.
+
+Results are shares of the best life possible, averaged over 800 lives:
+
+| Player | By its own values | As it feels, nature fixed | As it feels, nature shaped by living (κ = 0.003) | By the values it started with (nature fixed) |
+|---|---|---|---|---|
+| Keeps the values it was given | 100% | 47% | 97% | 100% |
+| Drifts: values wander at random | 100% | 70% | 84% | 48% |
+| Suits itself: comes to value what it has | 100% | **40%** | **100%** | 81% |
+| Questions: learns from how life feels | 100% | 53% | 98% | 82% |
+| **Questions, and tries what it does not value** | 93% | **92%** | 92% | 44% |
+
+Standard errors are 1 point or less. A second run with different random numbers agreed to within 2 points.
+
+**Predictions**
+
+1. *By its own standards, every life looks perfect.* Held, and it can be proved. The best effort by one's own values is $`a_k \propto (w_k r_k)^2`$, which always reaches the maximum those values allow, whatever they are:
+
+```math
+\sum_k w_k x_k = \sqrt{\sum_k (w_k r_k)^2} = \text{the most possible, judged by } w
+```
+
+The only player that falls short by its own standards is the one that keeps trying other things. **Feeling that you live up to your values says nothing about whether they are good ones.**
+
+2. *With a fixed nature, questioning beats self-deception, but only when joined to trying things you do not value.* Held. Questioning alone gained little (53%), less even than drifting at random (70%), because a player learns nothing about an aspect it never lives.
+
+3. *The more living shapes nature, the smaller the advantage.* It went further: the advantage **reversed**. When nature follows life fast enough, suiting yourself becomes fully satisfying, and the 10% of effort spent trying other things is wasted.
+
+**So was the self-deceiver deceiving itself?** With a fixed nature, yes: it reached 100% by its own account and 40% in how life felt. With a nature shaped by living, no: it became someone for whom that life was good.
+
+**Growth can look like betrayal.** The player whose life felt best with a fixed nature scored lowest, 44%, by the values it started with.
+
+**Created or discovered: a way to tell.** Each life was run twice, with the same nature and talents but different starting values. The table shows how alike the two sets of final values were, where 1 is identical. Unrelated starting values score about 0.3.
+
+| Player | κ = 0 | κ = 0.001 | κ = 0.01 |
+|---|---|---|---|
+| Suits itself | 0.26 | 0.26 | 0.25 |
+| Questions, and tries | **0.96** | 0.92 | 0.85 |
+
+If better is discovered, two honest searchers with the same nature end up agreeing. The more it is created, the more their histories pull them apart. Section 1 found that a single history could not separate "created" from "there all along" in one model. Comparing *repeated* lives can, at least here. Only a player that truly searches gives a clear answer, and real lives cannot be run twice.
+
+**Limits.** Splitting life into values and feelings was a choice made here, and it takes for granted that how life feels is worth listening to. A player whose feelings mislead it, as in addiction, would be led astray by the same rule. The rule for changing values was also given, so these players change their idea of better without choosing how to change it.
+
+That self-serving values are satisfied by definition is a known idea in philosophy, where it is called adaptive preference.
 
 ## What stands and what does not
 
@@ -406,6 +568,10 @@ In `wanting.py`, needs are met for everyone, which sets quality of life at 0. A 
 | Wants built from stories improve life beyond needs | Supported in a toy model, partly by construction |
 | Examining wants protects against planted stories | Supported in a toy model, when examining is cheap |
 | Examined wants are truly one's own | A proposed definition, not something tested |
+| Living up to one's own values shows they are good ones | Rejected, with a proof for this model |
+| Better values can be found by questioning and trying | Supported in a toy model, when nature is fixed or changes slowly |
+| Valuing whatever one has is always self-deception | Rejected. It can come true when living shapes nature |
+| Created and discovered values can be told apart | Supported in a toy model, only by comparing repeated lives |
 | Exploring creates new wants | Not tested |
 | Any of this proves ultimate free will | Not shown. "Agency" here is a capacity, compatible with determinism |
 
@@ -420,7 +586,7 @@ In `wanting.py`, needs are met for everyone, which sets quality of life at 0. A 
 
 ## Next tests
 
-1. **Whose "better"?** Let players revise what counts as better, instead of being given it.
+1. **Misleading feelings:** what if how life feels cannot be trusted, as in addiction?
 2. **Trust:** let players learn whose contradictions are worth checking.
 3. **Created or hidden?** Find a test that separates a world where novelty is made along the way from one where it was there all along. θ cannot do it.
 4. **Storage:** make players invent and pay for it. Does "writing" emerge?
@@ -446,6 +612,7 @@ g++ -O2 -std=c++17 -o reconsider code/reconsider.cpp
 ./reconsider quiet 0 0 seeks:.02 1   # change, hearsay, share false, player, seed
 python3 code/evolve.py 12            # number of evolutions
 python3 code/wanting.py 1            # seed
+python3 code/better.py 1             # seed
 g++ -O2 -std=c++17 -o loop code/loop.cpp
 ./loop test 0                        # checks assembly indices against brute force
 ./loop self_made 101 14              # condition, seed, size limit
@@ -455,7 +622,7 @@ g++ -O2 -std=c++17 -o web code/web.cpp
 
 Conditions for `loop`: `self_made`, `no_imagination`, `scrambled`, `outside`, `frozen`, `no_selection`. The last was only run at size limit 14, because it was too slow at 24.
 
-Raw output for the novelty, necessity, exploring, taste, reconsidering and wanting tests and for sections 4 and 5 is in [`results/`](results). Except for `wanting.csv`, files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `explore_long.csv` has the seed as its first column; as do `taste.csv` and `taste_followup.csv`; the code calls the explorer `different` and the wanderer `newest`. The last column of the taste files is the final weight on irrelevant differences relative to relevant ones (`inf` when all relevant ones were ignored in some run). `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
+Raw output for the novelty, necessity, exploring, taste, reconsidering, wanting and better tests and for sections 4 and 5 is in [`results/`](results). Except for `wanting.csv` and `better.csv`, files there have no header row; the column order follows the `printf` line in each program. `necessity.csv` has the number of ticks added as a first column (`default` is 100,000, or 10,000 for `bred_growing_effort`), and its gap columns only mean something where needs arrive over time. `explore_long.csv` has the seed as its first column; as do `taste.csv` and `taste_followup.csv`; the code calls the explorer `different` and the wanderer `newest`. The last column of the taste files is the final weight on irrelevant differences relative to relevant ones (`inf` when all relevant ones were ignored in some run). `web_grid.csv` leaves out the memory, library, generations and people columns (8, 0, 400, 200).
 
 ## References
 
